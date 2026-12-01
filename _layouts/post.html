@@ -20,16 +20,18 @@ layout: default
         {% if page.tag %}<dt>TOPIC</dt><dd><span class="chip">{{ page.tag | upcase }}</span></dd>{% endif %}
       </dl>
     </div>
+    <div class="side-sticky">
     <div class="meta-block toc-block" hidden>
       <p class="label head">/ CONTENTS</p>
       <ol class="toc"></ol>
     </div>
-    <div class="meta-block">
+    <div class="meta-block share-block">
       <p class="label head">/ SHARE</p>
       <div class="share">
         <a class="pill" href="https://twitter.com/intent/tweet?url={{ page.url | absolute_url | uri_escape }}&text={{ page.title | uri_escape }}">Twitter/X</a>
         <a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | uri_escape }}">LinkedIn</a>
       </div>
+    </div>
     </div>
   </aside>
 

@@ -136,13 +136,15 @@ ul.posts a:hover .plus { color: var(--ink); transform: rotate(90deg); }
 .post-grid { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); }
 .meta-col { padding: 32px var(--gx); border-right: 1px solid var(--line); }
 .meta-col > * { position: relative; }
-.meta-col .toc-block { position: sticky; top: 72px; }
+/* contents + share stick together, so share never slides under the contents list */
+.meta-col .side-sticky { position: sticky; top: 72px; }
+.side-sticky .share-block { margin-bottom: 0; }
 .meta-block { margin-bottom: 36px; }
 dl { display: grid; grid-template-columns: auto 1fr; gap: 0 16px; margin: 0; }
 dt, dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--soft); }
 dt { color: var(--muted); }
 dd { color: var(--ink); text-align: right; }
-.toc { list-style: none; margin: 0; padding: 0; max-height: calc(100vh - 140px); overflow: auto; }
+.toc { list-style: none; margin: 0; padding: 0; max-height: calc(100vh - 260px); overflow: auto; }
 .toc a { display: grid; grid-template-columns: 30px 1fr; padding: 7px 0; font: 400 14.5px/1.35 var(--sans); color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--soft); }
 .toc a span { color: var(--muted); padding-top: 2px; }
 .toc a:hover, .toc a.on { color: var(--ink); }
@@ -237,7 +239,7 @@ pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
   .stats > div:nth-child(3) { border-left: 0; }
   .stats > div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .filters, .meta-col { border-right: 0; border-bottom: 1px solid var(--line); }
-  .meta-col .toc-block { position: static; }
+  .meta-col .side-sticky { position: static; }
   .toc { max-height: none; }
   .rel + .rel, .pager .next { border-left: 0; border-top: 1px solid var(--line); }
   .pager .next { text-align: left; }

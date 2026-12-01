@@ -15,12 +15,11 @@
   <header class="bar">
     <nav class="keys" aria-label="Main">
       <a class="logo" href="{{ '/' | relative_url }}">■ {{ site.title | upcase }}</a>
-      <a href="{{ '/' | relative_url }}" data-key="b" class="on">[B] BLOG</a>
-      <a href="{{ site.links.github }}" data-key="g">[G] GITHUB</a>
-      <a href="{{ site.links.huggingface }}" data-key="h">[H] HUGGING FACE</a>
-      <a href="{{ '/feed.xml' | relative_url }}" data-key="r">[R] RSS</a>
+      <a href="{{ '/' | relative_url }}" data-key="b"{% unless page.nav %} class="on"{% endunless %}>[B] BLOG</a>
+      <a href="{{ '/open-source/' | relative_url }}" data-key="o"{% if page.nav == 'open-source' %} class="on"{% endif %}>[O] OPEN SOURCE</a>
     </nav>
-    <a class="side" href="{{ site.links.linkedin }}" data-key="l">[L] LINKEDIN</a>
+    {% assign resume = site.static_files | where: "path", "/resume.pdf" | first %}
+    {% if resume %}<a class="side" href="{{ '/resume.pdf' | relative_url }}" data-key="r">[R] RESUME ↓</a>{% endif %}
   </header>
 
   <main>{{ content }}</main>
@@ -38,12 +37,12 @@
     </div>
     <div class="cell">
       <p class="label">/ RESOURCES</p>
-      <p class="tags"><a href="{{ '/' | relative_url }}">ALL POSTS</a><a href="{{ '/feed.xml' | relative_url }}">RSS FEED</a></p>
+      <p class="tags"><a href="{{ '/' | relative_url }}">ALL POSTS</a><a href="{{ '/open-source/' | relative_url }}">OPEN SOURCE</a><a href="{{ '/feed.xml' | relative_url }}">RSS FEED</a></p>
     </div>
     <div class="cell legal">
       <span class="mark">■</span>
       <span>© {{ 'now' | date: '%Y' }} {{ site.author | upcase }}</span>
-      <span>PRESS <kbd>B</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>R</kbd> <kbd>L</kbd> TO NAVIGATE</span>
+      <span>PRESS <kbd>B</kbd> <kbd>O</kbd>{% if resume %} <kbd>R</kbd>{% endif %} TO NAVIGATE</span>
     </div>
   </footer>
   <script>

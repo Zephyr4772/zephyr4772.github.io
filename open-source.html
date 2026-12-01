@@ -1,0 +1,110 @@
+---
+layout: default
+title: Open source
+description: Merged pull requests in open-source AI evaluation, vision and data tools.
+permalink: /open-source/
+nav: open-source
+---
+{% assign merged = site.data.oss.merged %}
+{% assign review = site.data.oss.in_review %}
+{% assign repos = merged | map: "repo" | uniq %}
+{% assign areas = merged | map: "area" | uniq | sort %}
+{% assign maintainers = merged | map: "by" | uniq %}
+
+<section class="hero">
+  <p class="label">/ OPEN SOURCE · MERGED PULL REQUESTS</p>
+  <h1 class="display">Open source<sup>({{ merged.size }})</sup></h1>
+  <p class="lede">Fixes and benchmarks merged into open-source AI tools, mostly evaluation and inference bugs that fail without an error. Each one was reproduced on real data and accepted by the project's maintainers.</p>
+</section>
+
+{% include cross.html %}
+<section class="stats">
+  <div><p class="label">/ MERGED</p><p class="num">{{ merged.size }}</p></div>
+  <div><p class="label">/ REPOSITORIES</p><p class="num">{% if repos.size < 10 %}0{% endif %}{{ repos.size }}</p></div>
+  <div><p class="label">/ MAINTAINERS</p><p class="num">{% if maintainers.size < 10 %}0{% endif %}{{ maintainers.size }}</p></div>
+  <div><p class="label">/ IN REVIEW</p><p class="num">{% assign open = 0 %}{% for r in review %}{% assign open = open | plus: r.prs.size %}{% endfor %}{{ open }}</p></div>
+</section>
+{% include cross.html %}
+
+<section class="index" id="merged">
+  <aside class="filters"><div class="filters-inner">
+    <p class="label">/ FILTER BY AREA</p>
+    {% assign maxn = 1 %}
+    {% for t in areas %}{% assign n = merged | where: "area", t | size %}{% if n > maxn %}{% assign maxn = n %}{% endif %}{% endfor %}
+    <ul>
+      {% for t in areas %}{% assign n = merged | where: "area", t | size %}
+      <li>
+        <label>
+          <input type="checkbox" value="{{ t }}">
+          <span class="box"></span>
+          <span class="name">{{ t }}</span>
+          <span class="count">{{ n }}</span>
+        </label>
+        <span class="bar-track"><span class="bar-fill" style="width: {{ n | times: 100 | divided_by: maxn }}%"></span></span>
+      </li>
+      {% endfor %}
+    </ul>
+    <button class="clear" type="button" hidden>CLEAR FILTERS ×</button>
+    <p class="hint">Bars show how many merged PRs each area has.</p></div>
+  </aside>
+
+  <div class="list">
+    <div class="list-head label"><span>/ NO.</span><span>/ MERGED</span><span>/ PULL REQUEST</span><span>/ AREA</span><span></span></div>
+    <ul class="posts">
+      {% for m in merged %}
+      <li data-tag="{{ m.area }}">
+        <a href="https://github.com/{{ m.repo }}/pull/{{ m.pr }}">
+          <span class="no">{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}</span>
+          <span class="date">{{ m.date | date: "%Y.%m.%d" }}</span>
+          <span class="title">{{ m.repo }} #{{ m.pr }}<span class="desc">{{ m.what | markdownify | remove: '<p>' | remove: '</p>' | strip }} Merged by {{ m.by }}.</span></span>
+          <span class="topic"><span class="chip">{{ m.area | upcase }}</span></span>
+          <span class="plus">+</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="empty" hidden>No pull requests in this area.</p>
+  </div>
+</section>
+
+{% include cross.html %}
+<section class="index">
+  <aside class="filters"><div class="filters-inner">
+    <p class="label">/ IN REVIEW</p>
+    <p class="hint">Open pull requests waiting on maintainers. They move up when they merge.</p></div>
+  </aside>
+  <div class="list">
+    <div class="list-head label"><span>/ NO.</span><span>/ STATUS</span><span>/ PULL REQUEST</span><span>/ PRS</span><span></span></div>
+    <ul class="posts">
+      {% for r in review %}
+      <li>
+        <a href="https://github.com/{{ r.repo }}/pull/{{ r.prs.first }}">
+          <span class="no">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+          <span class="date">OPEN</span>
+          <span class="title">{{ r.repo }} {% for p in r.prs %}#{{ p }}{% unless forloop.last %}, {% endunless %}{% endfor %}<span class="desc">{{ r.what }}</span></span>
+          <span class="topic"><span class="chip">{{ r.prs.size }} PR{% if r.prs.size > 1 %}S{% endif %}</span></span>
+          <span class="plus">+</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var boxes = document.querySelectorAll('.filters input'),
+        rows = document.querySelectorAll('#merged .posts li'),
+        clear = document.querySelector('.filters .clear'),
+        empty = document.querySelector('.list .empty');
+    function apply() {
+      var on = [].filter.call(boxes, function (b) { return b.checked; }).map(function (b) { return b.value; });
+      var shown = 0;
+      rows.forEach(function (r) { var hide = on.length > 0 && on.indexOf(r.dataset.tag) < 0; r.hidden = hide; if (!hide) shown++; });
+      clear.hidden = on.length === 0;
+      empty.hidden = shown > 0;
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', apply); });
+    clear.addEventListener('click', function () { boxes.forEach(function (b) { b.checked = false; }); apply(); });
+  })();
+</script>

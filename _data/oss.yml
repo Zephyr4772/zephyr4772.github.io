@@ -1,0 +1,40 @@
+# Open-source contributions shown on /open-source/. Newest first. Add a merge by adding an entry to `merged`.
+merged:
+  - {date: 2026-11-30, repo: kornia/kornia, pr: 6953, area: Benchmarks, by: ducha-aiki, what: "kornia 0.9.2 benchmark results for the T4, the free GPU on Kaggle and Colab: 24 result files, CPU and CUDA, eager and compiled."}
+  - {date: 2026-11-30, repo: kornia/kornia, pr: 6959, area: Benchmarks, by: ducha-aiki, what: "Every benchmark cell is timed at least three times, so slow ops no longer publish one sample with a spread of 0."}
+  - {date: 2026-11-30, repo: kornia/kornia, pr: 6955, area: Benchmarks, by: ducha-aiki, what: "Benchmark results record the SciPy and torchmorph versions behind their baseline columns."}
+  - {date: 2026-11-30, repo: kornia/kornia, pr: 6954, area: Benchmarks, by: ducha-aiki, what: "The docs digest no longer reports kornia-rs timings as Kornia's slowest op (8 wrong lines)."}
+  - {date: 2026-11-28, repo: capitalone/datacompy, pr: 619, area: Windows, by: fdosani, what: "Redirecting the comparison report to a file crashed on Windows; redirected output is now UTF-8."}
+  - {date: 2026-11-27, repo: modelscope/evalscope, pr: 2220, area: Benchmarks, by: Yunnglin, what: "Added IndicGenBench FLORES-IN and CrossSum-IN: translation and summarization in 29 Indian languages, reproduced against the paper with BLOOMZ-7B."}
+  - {date: 2026-11-27, repo: modelscope/evalscope, pr: 2235, area: Benchmarks, by: Yunnglin, what: "Added Global-MMLU and Global-MMLU-Lite (42 languages), with culturally sensitive vs agnostic accuracy in one run and four data quirks fixed."}
+  - {date: 2026-11-26, repo: modelscope/evalscope, pr: 2209, area: Evaluation, by: Yunnglin, what: "Local-model evals with temperature 0 crashed on Qwen and Llama instruct models; temperature 0 now means greedy decoding."}
+  - {date: 2026-11-26, repo: modelscope/evalscope, pr: 2193, area: Benchmarks, by: Yunnglin, what: "Added MMLU-Indic: Sarvam AI's MMLU in 10 Indian languages, native and romanized (293,179 questions)."}
+  - {date: 2026-11-25, repo: kellyjonbrazil/jc, pr: 918, area: Windows, by: kellyjonbrazil, what: "On Windows, `jc --kv < file` printed {} because a color-enabling call consumed the redirected input. Released in jc v1.26.3."}
+  - {date: 2026-11-24, repo: kornia/kornia, pr: 6899, area: Deployment, by: ducha-aiki, what: "crop_by_indices now crops the same under torch.export, ONNX and torch.compile as in eager mode (ONNX error 0.99 to 1e-7)."}
+  - {date: 2026-11-19, repo: mindee/doctr, pr: 2232, area: Models, by: felixdittrich92, what: "Restored 8.9 and 12.0 points of word accuracy to the MASTER and SAR text recognizers, each missing a ReLU since a refactor."}
+  - {date: 2026-11-19, repo: kornia/kornia, pr: 6816, area: Performance, by: ducha-aiki, what: "AugmentationSequential is 22 to 37% faster on the GPU: transform matrices are built only when read. Outputs bitwise identical."}
+  - {date: 2026-11-17, repo: mauvilsa/jsonargparse, pr: 1035, area: Windows, by: mauvilsa, what: "Config files are always saved and read as UTF-8; on Windows, non-ASCII values crashed save() and UTF-8 configs were misread."}
+  - {date: 2026-11-17, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1671, area: Evaluation, by: pufanyi, what: "Chat models were shown every image twice on STARE, MMT, Geometry3K, MathCanvas and PhysBench."}
+  - {date: 2026-11-16, repo: modelscope/evalscope, pr: 2085, area: Benchmarks, by: Yunnglin, what: "Added BBEH (BIG-Bench Extra Hard): 23 tasks with DeepMind's official scoring, matching it on all 460 BBEH Mini answers."}
+  - {date: 2026-11-16, repo: modelscope/evalscope, pr: 2084, area: Evaluation, by: Yunnglin, what: "Local-model evals failed on every sample after transformers 5.23; caught on the day of the release."}
+  - {date: 2026-11-15, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1666, area: Evaluation, by: Luodian, what: "The generic HF chat model loaded an Auto class with no generate()."}
+  - {date: 2026-11-15, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1670, area: Evaluation, by: Luodian, what: "Six vision models crashed on a single GPU."}
+  - {date: 2026-11-13, repo: ultralytics/ultralytics, pr: 27175, area: Deployment, by: glenn-jocher, what: "ONNX models silently ran on the CPU with CUDA 12 PyTorch, because auto-install pulled a CUDA 13 onnxruntime-gpu."}
+  - {date: 2026-11-13, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1668, area: Evaluation, by: pufanyi, what: "HF chat models failed every request under transformers 5."}
+  - {date: 2026-11-13, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1667, area: Evaluation, by: pufanyi, what: "Checked every task config against the Hugging Face Hub and fixed 18 tasks pointing at data that doesn't exist."}
+  - {date: 2026-10-12, repo: ultralytics/ultralytics, pr: 26624, area: Deployment, by: glenn-jocher, what: "TensorRT 11 export let an auto-install replace CUDA PyTorch with a CPU-only build."}
+
+in_review:
+  - {repo: huggingface/lighteval, prs: [1494, 1495, 1497, 1498, 1499, 1500], what: "Math metrics marking every answer wrong on Windows, saved results that vanish into NTFS streams, and tasks pointing at missing data."}
+  - {repo: Lightning-AI/litgpt, prs: [2413, 2416, 2417], what: "Finetuning dataloader workers restarted every epoch (35 s each on Windows), and generation crashing for non-Alpaca prompts."}
+  - {repo: Lightning-AI/LitServe, prs: [807], what: "Startup crash when mcp is installed but fastmcp is not."}
+  - {repo: modelscope/ms-swift, prs: [10591], what: "SmolVLM and SmolVLM2 support, with a template that matches the Hugging Face processor token for token."}
+  - {repo: VarunGumma/IndicTransToolkit, prs: [32], what: "Indian-grouped rupee amounts were split or changed in translation (₹1 crore became ₹1,000)."}
+  - {repo: sarvamai/indic-numtowords, prs: [5], what: "A misspelled Hindi word in 9 entries, Gujarati crore in Punjabi script, and missing Gujarati variants."}
+  - {repo: AI4Bharat/indic-numtowords, prs: [16], what: "The same number-to-words fixes for the AI4Bharat library."}
+  - {repo: sarvamai/skills, prs: [47], what: "Documents that Gujarati numbers need normalizing before Bulbul TTS."}
+  - {repo: wireservice/csvkit, prs: [1395], what: "csvkit couldn't read its own output on Windows, and --add-bom mislabeled cp1252 text."}
+  - {repo: jupytext/jupytext, prs: [1719], what: "--paired-paths always exited with 1, so editor extensions couldn't tell success from failure."}
+  - {repo: executablebooks/markdown-it-py, prs: [486], what: "Redirecting HTML output to a file crashed on Windows for characters outside cp1252."}
+  - {repo: kellyjonbrazil/jello, prs: [78], what: "On Windows, piped JSON was read and written as cp1252, so non-ASCII text crashed or was garbled."}
+  - {repo: open-compass/opencompass, prs: [2730], what: "Five benchmarks' data files were read with the locale encoding instead of UTF-8."}
