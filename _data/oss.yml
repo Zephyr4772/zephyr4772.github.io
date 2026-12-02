@@ -1,5 +1,6 @@
 # Open-source contributions shown on /open-source/. Newest first. Add a merge by adding an entry to `merged`.
 merged:
+  - {date: 2026-12-02, repo: kellyjonbrazil/jello, pr: 78, area: Windows, by: kellyjonbrazil, what: "On Windows, piped JSON was read and written as cp1252, so non-ASCII text crashed or was garbled; STDIN, files and output are now UTF-8."}
   - {date: 2026-12-01, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1727, area: Evaluation, by: ngquangtrung57, what: "ii-bench failed to load for everyone outside lmms-lab because its dataset was private; it now loads the authors' public release."}
   - {date: 2026-11-30, repo: kornia/kornia, pr: 6953, area: Benchmarks, by: ducha-aiki, what: "kornia 0.9.2 benchmark results for the T4, the free GPU on Kaggle and Colab: 24 result files, CPU and CUDA, eager and compiled."}
   - {date: 2026-11-30, repo: kornia/kornia, pr: 6959, area: Benchmarks, by: ducha-aiki, what: "Every benchmark cell is timed at least three times, so slow ops no longer publish one sample with a spread of 0."}
@@ -27,6 +28,7 @@ merged:
 
 in_review:
   - {repo: simonw/sqlite-utils, prs: [982], what: "CSV exports redirected on Windows ended rows in CR CR LF and weren't UTF-8, so sqlite-utils couldn't insert its own export."}
+  - {repo: EvolvingLMMs-Lab/lmms-eval, prs: [1730, 1732], what: "llava_hf answered text-only questions (half of ScienceQA) with the previous question's prompt and image; reasoning AIME scored '025' as wrong and maj@k was not a majority vote."}
   - {repo: EvolvingLMMs-Lab/lmms-eval, prs: [1728], what: "UEval moved to its official release, which stores rubrics differently; the task crashed on the first question."}
   - {repo: huggingface/lighteval, prs: [1494, 1495, 1497, 1498, 1499, 1500], what: "Math metrics marking every answer wrong on Windows, saved results that vanish into NTFS streams, and tasks pointing at missing data."}
   - {repo: Lightning-AI/litgpt, prs: [2413, 2416, 2417], what: "Finetuning dataloader workers restarted every epoch (35 s each on Windows), and generation crashing for non-Alpaca prompts."}
@@ -39,5 +41,4 @@ in_review:
   - {repo: wireservice/csvkit, prs: [1395], what: "csvkit couldn't read its own output on Windows, and --add-bom mislabeled cp1252 text."}
   - {repo: jupytext/jupytext, prs: [1719], what: "--paired-paths always exited with 1, so editor extensions couldn't tell success from failure."}
   - {repo: executablebooks/markdown-it-py, prs: [486], what: "Redirecting HTML output to a file crashed on Windows for characters outside cp1252."}
-  - {repo: kellyjonbrazil/jello, prs: [78], what: "On Windows, piped JSON was read and written as cp1252, so non-ASCII text crashed or was garbled."}
   - {repo: open-compass/opencompass, prs: [2730], what: "Five benchmarks' data files were read with the locale encoding instead of UTF-8."}
