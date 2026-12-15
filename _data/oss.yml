@@ -1,5 +1,6 @@
 # Open-source contributions shown on /open-source/. Newest first. Add a merge by adding an entry to `merged`.
 merged:
+  - {date: 2026-12-13, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1861, area: Evaluation, by: ngquangtrung57, what: "The aria model crashed on text-only questions and unreadable videos, and reused the previous answer when generation failed."}
   - {date: 2026-12-07, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1732, area: Evaluation, by: ngquangtrung57, what: "Reasoning AIME's maj@k meant more than half the samples are correct; it is now a vote over the answers."}
   - {date: 2026-12-07, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1730, area: Evaluation, by: ngquangtrung57, what: "llava_hf answered text-only questions (half of ScienceQA) with the previous request's prompt and image; its chat variant crashed on them."}
   - {date: 2026-12-02, repo: kellyjonbrazil/jello, pr: 78, area: Windows, by: kellyjonbrazil, what: "On Windows, piped JSON was read and written as cp1252, so non-ASCII text crashed or was garbled; STDIN, files and output are now UTF-8."}
@@ -29,6 +30,7 @@ merged:
   - {date: 2026-10-12, repo: ultralytics/ultralytics, pr: 26624, area: Deployment, by: glenn-jocher, what: "TensorRT 11 export let an auto-install replace CUDA PyTorch with a CPU-only build."}
 
 in_review:
+  - {repo: vllm-project/guidellm, prs: [1668], what: "Per-modality token rates ignored the measurement window (text output tok/s 17.6% high on an 8-stream run), and per-request totals pooled input and output instead of adding them."}
   - {repo: simonw/sqlite-utils, prs: [982], what: "CSV exports redirected on Windows ended rows in CR CR LF and weren't UTF-8, so sqlite-utils couldn't insert its own export."}
   - {repo: EvolvingLMMs-Lab/lmms-eval, prs: [1728], what: "UEval moved to its official release, which stores rubrics differently; the task crashed on the first question."}
   - {repo: huggingface/lighteval, prs: [1494, 1495, 1497, 1498, 1499, 1500], what: "Math metrics marking every answer wrong on Windows, saved results that vanish into NTFS streams, and tasks pointing at missing data."}
