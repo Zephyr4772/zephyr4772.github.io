@@ -1,5 +1,6 @@
 # Open-source contributions shown on /open-source/. Newest first. Add a merge by adding an entry to `merged`.
 merged:
+  - {date: 2026-12-16, repo: executablebooks/markdown-it-py, pr: 486, area: Windows, by: chrisjsewell, what: "On Windows, redirecting the HTML output to a file crashed on characters outside cp1252, and --stdin misread UTF-8 input; redirected input and output are now UTF-8."}
   - {date: 2026-12-13, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1861, area: Evaluation, by: ngquangtrung57, what: "The aria model crashed on text-only questions and unreadable videos, and reused the previous answer when generation failed."}
   - {date: 2026-12-07, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1732, area: Evaluation, by: ngquangtrung57, what: "Reasoning AIME's maj@k meant more than half the samples are correct; it is now a vote over the answers."}
   - {date: 2026-12-07, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1730, area: Evaluation, by: ngquangtrung57, what: "llava_hf answered text-only questions (half of ScienceQA) with the previous request's prompt and image; its chat variant crashed on them."}
@@ -30,6 +31,7 @@ merged:
   - {date: 2026-10-12, repo: ultralytics/ultralytics, pr: 26624, area: Deployment, by: glenn-jocher, what: "TensorRT 11 export let an auto-install replace CUDA PyTorch with a CPU-only build."}
 
 in_review:
+  - {repo: open-compass/VLMEvalKit, prs: [1947], what: "Omni3DBench could never match its upper-case answers (S, NE, W), scored padded or period-ended answers wrong, and read \"unknown\" as \"no\"."}
   - {repo: vllm-project/guidellm, prs: [1668], what: "Per-modality token rates ignored the measurement window (text output tok/s 17.6% high on an 8-stream run), and per-request totals pooled input and output instead of adding them."}
   - {repo: simonw/sqlite-utils, prs: [982], what: "CSV exports redirected on Windows ended rows in CR CR LF and weren't UTF-8, so sqlite-utils couldn't insert its own export."}
   - {repo: EvolvingLMMs-Lab/lmms-eval, prs: [1728], what: "UEval moved to its official release, which stores rubrics differently; the task crashed on the first question."}
@@ -43,5 +45,4 @@ in_review:
   - {repo: sarvamai/skills, prs: [47], what: "Documents that Gujarati numbers need normalizing before Bulbul TTS."}
   - {repo: wireservice/csvkit, prs: [1395], what: "csvkit couldn't read its own output on Windows, and --add-bom mislabeled cp1252 text."}
   - {repo: jupytext/jupytext, prs: [1719], what: "--paired-paths always exited with 1, so editor extensions couldn't tell success from failure."}
-  - {repo: executablebooks/markdown-it-py, prs: [486], what: "Redirecting HTML output to a file crashed on Windows for characters outside cp1252."}
   - {repo: open-compass/opencompass, prs: [2730], what: "Five benchmarks' data files were read with the locale encoding instead of UTF-8."}
