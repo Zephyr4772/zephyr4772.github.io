@@ -1,5 +1,19 @@
 # Open-source contributions shown on /open-source/. Newest first. Add a merge by adding an entry to `merged`.
 merged:
+  - {date: 2026-12-23, repo: aurelio-labs/semantic-router, pr: 899, area: Retrieval, by: jamescalam, what: "With Euclidean or Manhattan distance, the router picked the least similar route; scores now rank the closest route first on Postgres, Qdrant and Pinecone."}
+  - {date: 2026-12-23, repo: modelscope/evalscope, pr: 2582, area: Evaluation, by: Yunnglin, what: "OlympiadBench left out the shared setup of its physics problems, in 685 of 692 scored English questions."}
+  - {date: 2026-12-23, repo: MIC-DKFZ/nnUNet, pr: 3122, area: Training, by: FabianIsensee, what: "The Dice and CE loss trainers mishandled the ignore label: training crashed, or learned to predict foreground everywhere (Dice 0.158 to 0.979 in a synthetic test)."}
+  - {date: 2026-12-23, repo: blackjax-devs/blackjax, pr: 1109, area: Statistics, by: junpenglao, what: "Nested sampling's running evidence was too high when live points shared a likelihood value, such as under a hard constraint."}
+  - {date: 2026-12-22, repo: roboflow/supervision, pr: 3398, area: Data tools, by: Borda, what: "JSONSink crashed on dates and timestamps when it closed, after every frame was processed, and left a truncated file."}
+  - {date: 2026-12-22, repo: espnet/espnet, pr: 7239, area: Training, by: sw005320, approved: true, what: "Dereverberation losses crashed with two speakers, and a universal speech enhancement recipe could not start."}
+  - {date: 2026-12-22, repo: espnet/espnet, pr: 7237, area: Training, by: sw005320, approved: true, what: "The de-emphasis augmentation hard-clipped its output (86% of samples on a test tone)."}
+  - {date: 2026-12-22, repo: espnet/espnet, pr: 7240, area: Training, by: sw005320, what: "Speech enhancement applied the last category's loss weight to every batch, and applied it repeatedly with several losses."}
+  - {date: 2026-12-22, repo: decoderesearch/SAELens, pr: 861, area: Models, by: chanind, what: "EleutherAI's sparse autoencoders loaded with wrong settings; reconstruction now matches the original library (unexplained variance 0.337 to 0.094 on one Pythia layer)."}
+  - {date: 2026-12-22, repo: obss/sahi, pr: 1582, area: Models, by: onuralpszr, what: "Setting image_size failed for every Hugging Face detector except RT-DETR on transformers 5."}
+  - {date: 2026-12-22, repo: urchade/GLiNER, pr: 425, area: Evaluation, by: Ingvarstep, what: "evaluate() without labels asked each sentence mostly about its own gold types, so F1 was inflated and random (WNUT-17: 64 instead of 44)."}
+  - {date: 2026-12-22, repo: huggingface/sentence-transformers, pr: 4674, area: Retrieval, by: tomaarsen, what: "Hard-negative mining crashed above 16.7 million negatives while printing its summary, losing the mined dataset."}
+  - {date: 2026-12-22, repo: modelscope/evalscope, pr: 2592, area: Benchmarks, by: Yunnglin, what: "Added XQuAD-IN and XorQA-IN, the last two IndicGenBench tasks: question answering in Indian languages, with 46,000 test questions."}
+  - {date: 2026-12-22, repo: modelscope/evalscope, pr: 2587, area: Evaluation, by: Yunnglin, what: "SIQA never showed the model the situation it was asked about; with it, Qwen2.5-1.5B goes from 41.4% to 58.8%."}
   - {date: 2026-12-16, repo: executablebooks/markdown-it-py, pr: 486, area: Windows, by: chrisjsewell, what: "On Windows, redirecting the HTML output to a file crashed on characters outside cp1252, and --stdin misread UTF-8 input; redirected input and output are now UTF-8."}
   - {date: 2026-12-13, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1861, area: Evaluation, by: ngquangtrung57, what: "The aria model crashed on text-only questions and unreadable videos, and reused the previous answer when generation failed."}
   - {date: 2026-12-07, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1732, area: Evaluation, by: ngquangtrung57, what: "Reasoning AIME's maj@k meant more than half the samples are correct; it is now a vote over the answers."}
@@ -30,7 +44,18 @@ merged:
   - {date: 2026-11-13, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1667, area: Evaluation, by: pufanyi, what: "Checked every task config against the Hugging Face Hub and fixed 18 tasks pointing at data that doesn't exist."}
   - {date: 2026-10-12, repo: ultralytics/ultralytics, pr: 26624, area: Deployment, by: glenn-jocher, what: "TensorRT 11 export let an auto-install replace CUDA PyTorch with a CPU-only build."}
 
+# A selection of the open pull requests. `open_total` is the count of all of them on GitHub.
+open_total: 105
 in_review:
+  - {repo: modelscope/FunASR, prs: [4245], what: "Paraformer repeated or dropped characters because rounding matched tokens to the wrong audio frames; all 10 errors in the affected test transcripts are gone."}
+  - {repo: NeuroTechX/moabb, prs: [1456], what: "The TDCA classifier was swamped by its regularization on EEG recorded in volts (one subject: 0.289 to 0.861)."}
+  - {repo: wenet-e2e/wenet, prs: [2860], what: "The Efficient Conformer models broke when the attention cache changed format; results match the last working release again."}
+  - {repo: EleutherAI/lm-evaluation-harness, prs: [4945, 4947, 4948, 4949, 4950, 4951, 4956, 4957], what: "Tasks that no longer load without the removed dataset scripts, and scoring that penalized correct answers."}
+  - {repo: espnet/espnet, prs: [7235, 7236, 7238, 7244], what: "Speech training fixes: a speaker-training penalty that started late, crashes in deep clustering, and dropout left on during evaluation."}
+  - {repo: TransformerLensOrg/TransformerLens, prs: [2160, 2161, 2162], what: "Weights missing from saved state, NanoChat's embedding norm, and OPT-350m's narrow embedding."}
+  - {repo: arcee-ai/mergekit, prs: [758, 759, 760], what: "Model merges that used the wrong final layers, lost precision, or crashed on tokenizers with gaps, like Yi."}
+  - {repo: pyro-ppl/pyro, prs: [3554, 3555, 3556], what: "Wrong estimates in experiment design and importance weighting, and a missing gradient check."}
+  - {repo: MIC-DKFZ/nnUNet, prs: [3124, 3125], what: "Configuration search with labels that never occur, and multi-GPU training without torch.compile."}
   - {repo: open-compass/VLMEvalKit, prs: [1947], what: "Omni3DBench could never match its upper-case answers (S, NE, W), scored padded or period-ended answers wrong, and read \"unknown\" as \"no\"."}
   - {repo: vllm-project/guidellm, prs: [1668], what: "Per-modality token rates ignored the measurement window (text output tok/s 17.6% high on an 8-stream run), and per-request totals pooled input and output instead of adding them."}
   - {repo: simonw/sqlite-utils, prs: [982], what: "CSV exports redirected on Windows ended rows in CR CR LF and weren't UTF-8, so sqlite-utils couldn't insert its own export."}
@@ -38,7 +63,6 @@ in_review:
   - {repo: huggingface/lighteval, prs: [1494, 1495, 1497, 1498, 1499, 1500], what: "Math metrics marking every answer wrong on Windows, saved results that vanish into NTFS streams, and tasks pointing at missing data."}
   - {repo: Lightning-AI/litgpt, prs: [2413, 2416, 2417], what: "Finetuning dataloader workers restarted every epoch (35 s each on Windows), and generation crashing for non-Alpaca prompts."}
   - {repo: Lightning-AI/LitServe, prs: [807], what: "Startup crash when mcp is installed but fastmcp is not."}
-  - {repo: modelscope/ms-swift, prs: [10591], what: "SmolVLM and SmolVLM2 support, with a template that matches the Hugging Face processor token for token."}
   - {repo: VarunGumma/IndicTransToolkit, prs: [32], what: "Indian-grouped rupee amounts were split or changed in translation (₹1 crore became ₹1,000)."}
   - {repo: sarvamai/indic-numtowords, prs: [5], what: "A misspelled Hindi word in 9 entries, Gujarati crore in Punjabi script, and missing Gujarati variants."}
   - {repo: AI4Bharat/indic-numtowords, prs: [16], what: "The same number-to-words fixes for the AI4Bharat library."}

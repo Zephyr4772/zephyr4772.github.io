@@ -14,7 +14,7 @@ nav: open-source
 <section class="hero">
   <p class="label">/ OPEN SOURCE · MERGED PULL REQUESTS</p>
   <h1 class="display">Open source<sup>({{ merged.size }})</sup></h1>
-  <p class="lede">Fixes and benchmarks merged into open-source AI tools, mostly evaluation and inference bugs that fail without an error. Each one was reproduced on real data and accepted by the project's maintainers.</p>
+  <p class="lede">Fixes and benchmarks merged into open-source AI tools, mostly evaluation and inference bugs that fail without an error. Each bug was reproduced before it was fixed, and every change was accepted by the project's maintainers.</p>
 </section>
 
 {% include cross.html %}
@@ -22,7 +22,7 @@ nav: open-source
   <div><p class="label">/ MERGED</p><p class="num">{{ merged.size }}</p></div>
   <div><p class="label">/ REPOSITORIES</p><p class="num">{% if repos.size < 10 %}0{% endif %}{{ repos.size }}</p></div>
   <div><p class="label">/ MAINTAINERS</p><p class="num">{% if maintainers.size < 10 %}0{% endif %}{{ maintainers.size }}</p></div>
-  <div><p class="label">/ IN REVIEW</p><p class="num">{% assign open = 0 %}{% for r in review %}{% assign open = open | plus: r.prs.size %}{% endfor %}{{ open }}</p></div>
+  <div><p class="label">/ IN REVIEW</p><p class="num">{{ site.data.oss.open_total }}</p></div>
 </section>
 {% include cross.html %}
 
@@ -56,7 +56,7 @@ nav: open-source
         <a href="https://github.com/{{ m.repo }}/pull/{{ m.pr }}">
           <span class="no">{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}</span>
           <span class="date">{{ m.date | date: "%Y.%m.%d" }}</span>
-          <span class="title">{{ m.repo }} #{{ m.pr }}<span class="desc">{{ m.what | markdownify | remove: '<p>' | remove: '</p>' | strip }} Merged by {{ m.by }}.</span></span>
+          <span class="title">{{ m.repo }} #{{ m.pr }}<span class="desc">{{ m.what | markdownify | remove: '<p>' | remove: '</p>' | strip }} {% if m.approved %}Approved{% else %}Merged{% endif %} by {{ m.by }}.</span></span>
           <span class="topic"><span class="chip">{{ m.area | upcase }}</span></span>
           <span class="plus">+</span>
         </a>
@@ -71,7 +71,7 @@ nav: open-source
 <section class="index">
   <aside class="filters"><div class="filters-inner">
     <p class="label">/ IN REVIEW</p>
-    <p class="hint">Open pull requests waiting on maintainers. They move up when they merge.</p></div>
+    <p class="hint">A selection of the pull requests waiting on maintainers. <a href="https://github.com/search?q=is%3Apr+is%3Aopen+author%3AZephyr4772&type=pullrequests">See all of them on GitHub</a>.</p></div>
   </aside>
   <div class="list">
     <div class="list-head label"><span>/ NO.</span><span>/ STATUS</span><span>/ PULL REQUEST</span><span>/ PRS</span><span></span></div>
