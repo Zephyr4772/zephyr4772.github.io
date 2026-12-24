@@ -112,8 +112,12 @@ ul.posts .row .title a { text-decoration: none; position: relative; z-index: 1; 
 ul.posts .row .title a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 ul.posts button.plus { font-size: 20px; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; line-height: 1; justify-self: end; width: 24px; height: 24px; text-align: center; align-self: start; }
 ul.posts button.plus::after { content: ""; position: absolute; inset: 0; }
-ul.posts .row:hover button.plus { color: var(--ink); transform: rotate(90deg); }
-ul.posts button.plus[aria-expanded="true"], ul.posts .row:hover button.plus[aria-expanded="true"] { color: var(--ink); transform: rotate(45deg); }
+/* The glyph turns and not the button: a transform would shrink the click area that covers the row. */
+ul.posts button.plus span { display: block; transition: transform .2s; }
+ul.posts .row:hover button.plus { color: var(--ink); }
+ul.posts .row:hover button.plus span { transform: rotate(90deg); }
+ul.posts button.plus[aria-expanded="true"] { color: var(--ink); }
+ul.posts button.plus[aria-expanded="true"] span, ul.posts .row:hover button.plus[aria-expanded="true"] span { transform: rotate(45deg); }
 ul.posts button.plus:focus-visible { outline: none; }
 ul.posts button.plus:focus-visible::after { outline: 2px solid var(--ink); outline-offset: -2px; }
 ul.posts li > a:hover .plus.go { transform: none; }
@@ -168,7 +172,7 @@ ul.posts li > a:hover .plus.go { transform: none; }
   .flip-arrow { justify-self: center; transform: rotate(90deg); }
   .duel-bar { grid-template-columns: minmax(0, 1fr) 76px; }
 }
-@media (prefers-reduced-motion: reduce) { .show, .duel-bar i, ul.posts .plus { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .show, .duel-bar i, ul.posts .plus, ul.posts .plus span { transition: none; } }
 
 /* ---------- timeline diagram ---------- */
 .timeline-wrap { padding: 24px var(--gx) 36px; }

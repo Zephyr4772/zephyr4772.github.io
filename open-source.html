@@ -61,7 +61,7 @@ nav: open-source
           <span class="date">{{ m.date | date: "%Y.%m.%d" }}</span>
           <span class="title"><a href="{{ url }}">{{ m.repo }} #{{ m.pr }}</a><span class="desc">{{ m.what | markdownify | remove: '<p>' | remove: '</p>' | strip }} {% if m.approved %}Approved{% else %}Merged{% endif %} by {{ m.by }}.</span></span>
           <span class="topic"><span class="chip">{{ m.area | upcase }}</span></span>
-          {% if show %}<button class="plus" type="button" aria-expanded="false" aria-controls="pr-{{ forloop.rindex }}" aria-label="What changed in {{ name }}">+</button>{% endif %}
+          {% if show %}<button class="plus" type="button" aria-expanded="false" aria-controls="pr-{{ forloop.rindex }}" aria-label="What changed in {{ name }}"><span aria-hidden="true">+</span></button>{% endif %}
         </div>
         {% if show %}{% assign pid = "pr-" | append: forloop.rindex %}{% include show.html s=show id=pid name=name url=url no=forloop.rindex area=m.area %}{% endif %}
       </li>
