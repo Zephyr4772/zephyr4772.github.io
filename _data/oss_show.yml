@@ -78,6 +78,12 @@
   cause: "The sequence loss cut off the first sample of every batch. With one sample per batch nothing was left, and the loss was NaN."
   fix: "Remove the slice, there since the move to PyTorch, so every sample trains the model."
   diff: [19, 1, 2]
+"wenet-e2e/wenet#2898":
+  title: E-Branchformer, streamed in chunks or decoded at once
+  flip: ["Outputs differ by 22-23%", "Outputs match (relative difference 6e-7)"]
+  cause: "The encoder has two causal convolutions, but only one of them kept its past frames between chunks."
+  fix: "Cache the frames of both convolutions. 12 of the 20 new tests fail without it."
+  diff: [103, 5, 2]
 "wenet-e2e/wenet#2860":
   title: Efficient Conformer, first forward pass
   flip: ["AttributeError: 'tuple' object has no attribute 'size'", "Runs, and matches the v3.0.1 release bit for bit"]

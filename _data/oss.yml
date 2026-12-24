@@ -1,5 +1,6 @@
 # Open-source contributions shown on /open-source/. Newest first. Add a merge by adding an entry to `merged`.
 merged:
+  - {date: 2026-12-24, repo: wenet-e2e/wenet, pr: 2898, area: Models, by: pengzhendong, what: "Streaming E-Branchformer speech models lost part of their context between chunks, so the output was 22-23% off the full-utterance output; now they match."}
   - {date: 2026-12-24, repo: scikit-learn-contrib/category_encoders, pr: 661, area: Data tools, by: wdm0006, what: "The binary James-Stein encoder sometimes gave every category nearly the same value, as if the feature had no effect."}
   - {date: 2026-12-24, repo: blackjax-devs/blackjax, pr: 1114, area: Statistics, by: junpenglao, what: "Pathfinder never considered the last step of its search, which is often the best one."}
   - {date: 2026-12-24, repo: roboflow/rf-detr, pr: 1923, area: Evaluation, by: Borda, what: "F1, precision and recall counted detections inside COCO crowd regions as mistakes (F1 0.584 to 0.605 on a crowd-heavy subset)."}
@@ -57,7 +58,7 @@ merged:
   - {date: 2026-10-12, repo: ultralytics/ultralytics, pr: 26624, area: Deployment, by: glenn-jocher, what: "TensorRT 11 export let an auto-install replace CUDA PyTorch with a CPU-only build."}
 
 # A selection of the open pull requests. `open_total` is the count of all of them on GitHub.
-open_total: 93
+open_total: 100
 in_review:
   - {repo: modelscope/FunASR, prs: [4245], what: "Paraformer repeated or dropped characters because rounding matched tokens to the wrong audio frames; all 10 errors in the affected test transcripts are gone."}
   - {repo: EleutherAI/lm-evaluation-harness, prs: [4945, 4947, 4948, 4949, 4950, 4951, 4956, 4957], what: "Tasks that no longer load without the removed dataset scripts, and scoring that penalized correct answers."}
