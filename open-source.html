@@ -45,21 +45,25 @@ nav: open-source
       {% endfor %}
     </ul>
     <button class="clear" type="button" hidden>CLEAR FILTERS ×</button>
-    <p class="hint">Bars show how many merged PRs each area has.</p></div>
+    <p class="hint">Bars show how many merged PRs each area has. Press + on a pull request to see what changed.</p></div>
   </aside>
 
   <div class="list">
     <div class="list-head label"><span>/ NO.</span><span>/ MERGED</span><span>/ PULL REQUEST</span><span>/ AREA</span><span></span></div>
     <ul class="posts">
       {% for m in merged %}
+      {% assign name = m.repo | append: "#" | append: m.pr %}
+      {% assign url = "https://github.com/" | append: m.repo | append: "/pull/" | append: m.pr %}
+      {% assign show = site.data.oss_show[name] %}
       <li data-tag="{{ m.area }}">
-        <a href="https://github.com/{{ m.repo }}/pull/{{ m.pr }}">
+        <div class="row">
           <span class="no">{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}</span>
           <span class="date">{{ m.date | date: "%Y.%m.%d" }}</span>
-          <span class="title">{{ m.repo }} #{{ m.pr }}<span class="desc">{{ m.what | markdownify | remove: '<p>' | remove: '</p>' | strip }} {% if m.approved %}Approved{% else %}Merged{% endif %} by {{ m.by }}.</span></span>
+          <span class="title"><a href="{{ url }}">{{ m.repo }} #{{ m.pr }}</a><span class="desc">{{ m.what | markdownify | remove: '<p>' | remove: '</p>' | strip }} {% if m.approved %}Approved{% else %}Merged{% endif %} by {{ m.by }}.</span></span>
           <span class="topic"><span class="chip">{{ m.area | upcase }}</span></span>
-          <span class="plus">+</span>
-        </a>
+          {% if show %}<button class="plus" type="button" aria-expanded="false" aria-controls="pr-{{ forloop.rindex }}" aria-label="What changed in {{ name }}">+</button>{% endif %}
+        </div>
+        {% if show %}{% assign pid = "pr-" | append: forloop.rindex %}{% include show.html s=show id=pid name=name url=url no=forloop.rindex area=m.area %}{% endif %}
       </li>
       {% endfor %}
     </ul>
@@ -83,7 +87,7 @@ nav: open-source
           <span class="date">OPEN</span>
           <span class="title">{{ r.repo }} {% for p in r.prs %}#{{ p }}{% unless forloop.last %}, {% endunless %}{% endfor %}<span class="desc">{{ r.what }}</span></span>
           <span class="topic"><span class="chip">{{ r.prs.size }} PR{% if r.prs.size > 1 %}S{% endif %}</span></span>
-          <span class="plus">+</span>
+          <span class="plus go" aria-hidden="true">↗</span>
         </a>
       </li>
       {% endfor %}
@@ -91,6 +95,7 @@ nav: open-source
   </div>
 </section>
 
+<noscript><style>.show { grid-template-rows: 1fr; visibility: visible; } #merged .plus { display: none; }</style></noscript>
 <script>
   (function () {
     var boxes = document.querySelectorAll('.filters input'),
@@ -106,5 +111,14 @@ nav: open-source
     }
     boxes.forEach(function (b) { b.addEventListener('change', apply); });
     clear.addEventListener('click', function () { boxes.forEach(function (b) { b.checked = false; }); apply(); });
+    document.querySelectorAll('#merged button.plus').forEach(function (b) {
+      var panel = document.getElementById(b.getAttribute('aria-controls'));
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', open);
+        panel.classList.toggle('open', open);
+        panel.inert = !open;
+      });
+    });
   })();
 </script>

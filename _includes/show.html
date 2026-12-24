@@ -1,0 +1,39 @@
+{% assign s = include.s %}
+<div class="show" id="{{ include.id }}" role="region" aria-label="What changed in {{ include.name }}" inert>
+  <div class="show-clip"><div class="show-in">
+    <div class="fig">
+      <div class="fig-bar"><span>FIG. {{ include.no }}</span>{% if s.better == 'lower' %}<span>LOWER IS BETTER</span>{% endif %}</div>
+      <div class="show-vis">
+        <p class="show-title">{{ s.title | escape }}</p>
+        {% if s.bars %}
+        <div class="duel">
+          {% for r in s.bars %}
+          {% if s.max %}{% assign top = s.max %}{% elsif r[1] > r[2] %}{% assign top = r[1] %}{% else %}{% assign top = r[2] %}{% endif %}
+          <div class="duel-row">
+            <span class="duel-name">{{ r[0] | escape }}</span>
+            <span class="duel-bar was" style="--w: {{ r[1] | times: 100.0 | divided_by: top | round: 2 }}%"><i></i><b><span class="sr">Before: </span>{{ r[3] | default: r[1] }}</b></span>
+            <span class="duel-bar now" style="--w: {{ r[2] | times: 100.0 | divided_by: top | round: 2 }}%"><i></i><b><span class="sr">After: </span>{{ r[4] | default: r[2] }}</b></span>
+          </div>
+          {% endfor %}
+        </div>
+        <p class="show-key" aria-hidden="true"><span class="k-was"></span>BEFORE <span class="k-now"></span>AFTER</p>
+        {% elsif s.flip %}
+        <div class="flip">
+          <div class="flip-side was"><span class="flip-tag">BEFORE</span>{% if s.art %}{% include art-{{ s.art }}.html side="was" %}{% endif %}<span class="flip-text">{{ s.flip[0] | escape }}</span></div>
+          <span class="flip-arrow" aria-hidden="true">→</span>
+          <div class="flip-side now"><span class="flip-tag">AFTER</span>{% if s.art %}{% include art-{{ s.art }}.html side="now" %}{% endif %}<span class="flip-text">{{ s.flip[1] | escape }}</span></div>
+        </div>
+        {% else %}
+        <div class="nums">{% for n in s.nums %}<div><span class="nums-n">{{ n[0] }}</span><span class="nums-l">{{ n[1] | escape }}</span></div>{% endfor %}</div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="show-text">
+      <p class="label">/ {% if s.nums and include.area == 'Benchmarks' %}WHY{% else %}WHAT WENT WRONG{% endif %}</p>
+      <p>{{ s.cause | escape }}</p>
+      <p class="label">/ WHAT CHANGED</p>
+      <p>{{ s.fix | escape }}</p>
+      <p class="show-foot"><a class="pill" href="{{ include.url }}">Read the pull request ↗</a><span class="show-diff">+{{ s.diff[0] }} −{{ s.diff[1] }} · {{ s.diff[2] }} FILE{% if s.diff[2] != 1 %}S{% endif %}</span></p>
+    </div>
+  </div></div>
+</div>

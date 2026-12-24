@@ -1,0 +1,358 @@
+# The panel that the + opens under a merged pull request, keyed by "repo#pr". Every number comes from that pull request.
+# One figure each: `bars` (rows of [label, before, after] with optional display texts), `flip` ([before, after]) or `nums` ([number, label]).
+# `max` is the full width of a bar; without it each row is scaled to its own larger value. `diff` is [added, deleted, files].
+
+"scikit-learn-contrib/category_encoders#661":
+  title: Difference between categories the encoding keeps
+  bars: [["10 categories", 0.832, 0.832], ["50", 0.727, 0.727], ["100", 0.020, 0.718, "0.020", "0.718"], ["200", 0.709, 0.709]]
+  max: 1
+  cause: "The search for the spread started where the curve is flat, so the optimizer sometimes stopped at its first step, with no warning."
+  fix: "A bracketed root search that always finds the one solution. On real data, 38 of 1,275 fits had been clearly wrong."
+  diff: [63, 23, 3]
+"blackjax-devs/blackjax#1114":
+  title: Distance from the best possible score after 5 steps
+  better: lower
+  bars: [["5 dimensions", 0.73, 0.29], ["10 dimensions", 17.67, 11.68], ["20 dimensions", 858.88, 671.61]]
+  cause: "Pathfinder scores every step of its search and keeps the best, but the comparison was off by one and never looked at the last."
+  fix: "One character: < became <=. The last step, often the best one, can now win."
+  diff: [30, 1, 2]
+"roboflow/rf-detr#1923":
+  title: Detections ignored inside crowd regions
+  bars: [["Boxes (Nano)", 176, 37774, "176", "37,774"], ["Masks (SegNano)", 43, 6460, "43", "6,460"]]
+  cause: "A detection inside a crowd region was compared with the whole crowd, so the overlap looked tiny and it counted as a mistake."
+  fix: "Measure the overlap against the detection's own area, as pycocotools does. The counts now match it exactly."
+  diff: [185, 32, 6]
+"microsoft/FLAML#1730":
+  title: metric_loss_score("wer", …)
+  flip: ["TypeError: 'float' object is not subscriptable", "wer, cer, sacrebleu, chrf, ter and rouge all return a loss"]
+  cause: "Six documented metrics return their result in another shape than FLAML expected. chrF was also marked as lower-is-better."
+  fix: "Read each result in its own format, and flip chrF, which would have made AutoML pick the worst model."
+  diff: [85, 18, 7]
+"obss/sahi#1592":
+  title: Merging two halves of a ring
+  art: ring
+  flip: ["20,069 pixels, the hole is filled", "15,044 pixels, the same as the object"]
+  cause: "Merged masks were written from the outer outline of each shape only, so every hole was lost."
+  fix: "Write each hole as its own outline. In 600 random merges, 303 were wrong before and none are now."
+  diff: [27, 61, 1]
+"NeuroTechX/moabb#1456":
+  title: Accuracy with 1 second of EEG, 12 classes
+  bars: [["Subject 1", 0.856, 0.967], ["Subject 2", 0.289, 0.861], ["Subject 3", 0.894, 0.978], ["Subject 4", 0.961, 0.994]]
+  max: 1
+  cause: "TDCA adds a small constant to keep its math stable. EEG arrives in volts, so the signal is even smaller and the constant drowned it."
+  fix: "Scale the constant to the data. Volts and microvolts now give the same predictions."
+  diff: [44, 3, 3]
+"Unstructured-IO/unstructured#4978":
+  title: Chunks that mix text from different pages
+  better: lower
+  bars: [["368 page slide deck", 28.6, 0, "170 of 594", "0 of 791"], ["5 page document", 100, 0, "2 of 2", "0 of 5"], ["4 page presentation", 33.3, 0, "1 of 3", "0 of 5"]]
+  max: 100
+  cause: "The chunker split at each page break, then a later step glued small chunks back together without checking their pages."
+  fix: "That step now stops at page breaks too when pages are meant to stay apart."
+  diff: [158, 15, 6]
+"feast-dev/feast#7439":
+  title: Rows read back from an export of 1,200 files
+  bars: [["Of 2,400 rows", 2000, 2400, "2,000", "2,400"]]
+  max: 2400
+  cause: "S3 lists at most 1,000 files per request, and only one request was made. The rest disappeared without a warning."
+  fix: "Go through every page of the listing, for Spark, Redshift and DuckDB."
+  diff: [58, 6, 3]
+"deepset-ai/haystack-core-integrations#4540":
+  title: Loading a recently saved embedding model
+  flip: ["ValueError: Pooling mode not found in model config", "Found, with the same embeddings as Sentence Transformers"]
+  cause: "Newer Sentence Transformers versions write the pooling mode in a new format, used by 26 of 114 models I sampled on the Hub."
+  fix: "Read both formats."
+  diff: [67, 11, 2]
+"csinva/imodels#348":
+  title: Time to count the possible rules
+  better: lower
+  bars: [["5 features", 0.4, 0, "0.4 s", "instant"], ["6 features", 3, 0, "3 s", "instant"], ["7 features", 19, 0, "19 s", "instant"]]
+  max: 19
+  cause: "The rule set classifier listed every subset of features twice, crashed on small or easy data, and ignored random_state."
+  fix: "Count one feature at a time, seed everything from one place, and fix the crashes. 10 new tests, all failing before."
+  diff: [126, 65, 2]
+"ludwig-ai/ludwig#4244":
+  title: Test accuracy, learning to copy 3 letters, batch size 1
+  bars: [["Token accuracy", 0, 0.85, "0.00", "0.85"]]
+  max: 1
+  cause: "The sequence loss cut off the first sample of every batch. With one sample per batch nothing was left, and the loss was NaN."
+  fix: "Remove the slice, there since the move to PyTorch, so every sample trains the model."
+  diff: [19, 1, 2]
+"wenet-e2e/wenet#2860":
+  title: Efficient Conformer, first forward pass
+  flip: ["AttributeError: 'tuple' object has no attribute 'size'", "Runs, and matches the v3.0.1 release bit for bit"]
+  cause: "The attention cache became a pair of tensors, and the Efficient Conformer models were never updated to match."
+  fix: "Use the new cache in the attention, streaming and ONNX code. 10 of the 11 new tests fail without it."
+  diff: [145, 29, 5]
+"aurelio-labs/semantic-router#899":
+  title: Which route wins with Euclidean distance
+  flip: ["score = distance, so the farthest route wins", "score = 1 / (1 + distance), so the closest route wins"]
+  cause: "The database returns a distance, where small means similar. The router read it as a score, where big means similar."
+  fix: "Turn distances into scores on Postgres, Qdrant and Pinecone. An exact match is now 1."
+  diff: [352, 17, 8]
+"modelscope/evalscope#2582":
+  title: OlympiadBench physics, English
+  nums: [["685", "of 692 questions were sent without their setup"], ["387", "of the missing setups also refer to the images"]]
+  cause: "Many physics problems share one setup and then ask (a), (b), (c). Only the question itself reached the model."
+  fix: "Put the setup before the question, as the official code does."
+  diff: [46, 2, 4]
+"MIC-DKFZ/nnUNet#3122":
+  title: Dice score, synthetic data with 70% ignored voxels
+  bars: [["Whole region", 0.158, 0.979], ["Core region", 0.051, 0.388]]
+  max: 1
+  cause: "Unlabelled voxels should not count. The Dice loss counted them, so predicting foreground everywhere scored best."
+  fix: "Mask the ignored voxels with the losses nnU-Net already had. The training loss had looked fine, so this was easy to miss."
+  diff: [147, 8, 4]
+"blackjax-devs/blackjax#1109":
+  title: Error in the estimated log evidence
+  better: lower
+  bars: [["50 deletions per step", 0.260, 0.045, "0.260", "0.045"], ["1 deletion per step", 0.291, 0.002, "0.291", "0.002"]]
+  max: 0.3
+  cause: "When live points share a likelihood, their replacements were counted as part of the group being removed."
+  fix: "Keep counting down through the tie. Checked against a case with an exact answer."
+  diff: [93, 6, 2]
+"roboflow/supervision#3398":
+  title: Saving a capture time next to the detections
+  flip: ["TypeError, and a truncated file", "\"2026-01-02T03:04:05\""]
+  cause: "JSON has no date type, and the file is only written at the end, after every frame has been processed."
+  fix: "Write dates and times as ISO text, for Python and NumPy, as values and as keys. 21 new tests fail without it."
+  diff: [308, 21, 3]
+"espnet/espnet#7239":
+  title: Removing echo with two speakers
+  flip: ["AssertionError: (2, 1)", "One clean signal per speaker, in every loss"]
+  cause: "The model counted noise types where it needed speakers, so two references were compared with one signal."
+  fix: "Count speakers, give each loss its own name, and point the recipe at files that exist. 17 new tests fail without it."
+  diff: [117, 23, 8]
+"espnet/espnet#7237":
+  title: A 150 Hz tone after de-emphasis
+  art: wave
+  flip: ["Cut off at 1.0, 86% of samples clipped", "Peaks at 6.0, as it should"]
+  cause: "The filter boosts low sounds up to 33 times, and torchaudio clips its result to ±1 unless told not to."
+  fix: "Turn the clipping off, so pre-emphasis gives the original audio back."
+  diff: [19, 1, 2]
+"espnet/espnet#7240":
+  title: Weight applied to the loss, with three losses
+  bars: [["Category a, set to 1", 7.64, 1], ["Category b, set to 0.5", 7.64, 0.5], ["Category c, set to 2", 7.64, 2]]
+  max: 7.64
+  cause: "The weight of the last category was used for every batch, and multiplied in again for each loss."
+  fix: "Use the batch's own category, once."
+  diff: [32, 4, 2]
+"decoderesearch/SAELens#861":
+  title: Share of the signal the autoencoder misses
+  better: lower
+  bars: [["Pythia 160m, layer 4", 0.299, 0.190], ["Pythia 160m, layer 8", 0.337, 0.094], ["Pythia 70m, layer 1", 1.001, 0.137], ["SmolLM2 135M, layer 0", 1.414, 0.016]]
+  max: 1.414
+  cause: "The loader skipped a step the original library always does: subtracting the decoder bias from the input."
+  fix: "Subtract it. The results now equal the original library's, down to the same active features."
+  diff: [145, 19, 2]
+"obss/sahi#1582":
+  title: image_size=320 on transformers 5
+  flip: ["ValueError: Size must contain 'height' and 'width' keys", "YOLOS 320×416, D-FINE 320×320, DETR 320×426"]
+  cause: "One size format was sent to every detector except RT-DETR, and transformers 5 rejects it."
+  fix: "Use the format each model's own processor asks for."
+  diff: [15, 13, 2]
+"urchade/GLiNER#425":
+  title: F1 without labels, highest of 5 seeds
+  bars: [["WNUT-17", 64.5, 44.0], ["MIT Restaurant", 33.7, 23.5], ["BioNLP 2004", 59.7, 50.0]]
+  max: 100
+  cause: "Each sentence was mostly asked about the entity types it really contains, which gives away part of the answer."
+  fix: "Ask every sentence about every type. The score is lower, correct, and the same on every run."
+  diff: [269, 16, 4]
+"huggingface/sentence-transformers#4674":
+  title: Mining 16.8 million hard negatives
+  flip: ["Crashes while printing the summary, dataset lost", "All 168,000 rows returned"]
+  cause: "torch.quantile refuses more than 16,777,216 values, and it ran after all the work, just before the result was returned."
+  fix: "Use NumPy's quantile, which has no limit. The printed table is identical."
+  diff: [17, 28, 2]
+"modelscope/evalscope#2592":
+  title: Two new benchmarks
+  nums: [["46,005", "test questions"], ["70", "language subsets"], ["0", "scoring differences from the official scripts"]]
+  cause: "The last two of IndicGenBench's four tasks were missing."
+  fix: "Added both: answer questions from a passage in the same language, or from one in another."
+  diff: [2209, 2, 15]
+"modelscope/evalscope#2587":
+  title: SIQA accuracy, Qwen2.5 1.5B, 1,954 questions
+  bars: [["Guessing gives 33.3%", 41.4, 58.8, "41.4%", "58.8%"]]
+  max: 100
+  cause: "SIQA describes a social situation and asks about it. The model only got the question, such as \"What will Others want to do next?\""
+  fix: "Put the situation back in front of the question."
+  diff: [20, 1, 2]
+"executablebooks/markdown-it-py#486":
+  title: markdown-it doc.md > doc.html
+  flip: ["UnicodeEncodeError: 'charmap' codec can't encode", "A UTF-8 file, in any script"]
+  cause: "On Windows, Python writes redirected output in an old single-language encoding."
+  fix: "Switch redirected input and output to UTF-8, and leave the terminal alone."
+  diff: [77, 0, 2]
+"EvolvingLMMs-Lab/lmms-eval#1861":
+  title: Aria on a question without an image
+  flip: ["The whole run crashes", "One answer per question, and the run goes on"]
+  cause: "The code assumed there is always a picture. When generation failed, it also handed in the previous answer."
+  fix: "Handle text-only questions and broken videos. A failure is now an empty answer and a logged error."
+  diff: [143, 14, 2]
+"EvolvingLMMs-Lab/lmms-eval#1732":
+  title: 3 of 8 answers correct, the other 5 all different
+  flip: ["maj@8 = 0", "maj@8 = 1"]
+  cause: "The majority vote asked if more than half of the samples were correct, which is not a vote."
+  fix: "Count the answers and take the most common one. Leading zeros (025) no longer make an answer wrong."
+  diff: [56, 1, 2]
+"EvolvingLMMs-Lab/lmms-eval#1730":
+  title: ScienceQA, what the model was asked
+  flip: ["Questions 0, 3, 4, 6 and 7 all became question 5", "Each question is itself"]
+  cause: "Questions without an image never got their own prompt, so the previous one was sent again. That is 2,224 of 4,241 questions."
+  fix: "Build the prompt for text-only questions too."
+  diff: [7, 1, 2]
+"kellyjonbrazil/jello#78":
+  title: "The length of a 10 letter Russian word"
+  flip: ["20", "10"]
+  cause: "Windows read the piped UTF-8 text in the wrong encoding, so each letter turned into two."
+  fix: "Read and write UTF-8 everywhere: files, piped input and output."
+  diff: [207, 8, 4]
+"EvolvingLMMs-Lab/lmms-eval#1727":
+  title: Loading II-Bench
+  flip: ["lmms-lab/II-Bench is private: DatasetNotFoundError", "m-a-p/II-Bench is public: 1,399 test questions"]
+  cause: "The task pointed at a private copy, so it only worked for its own authors."
+  fix: "One line: use the public release from the authors of the benchmark."
+  diff: [1, 1, 1]
+"kornia/kornia#6953":
+  title: Benchmark run on a Tesla T4
+  nums: [["2,586", "result rows"], ["24", "result files"], ["2", "devices, CPU and CUDA"]]
+  cause: "kornia's published benchmarks had no results for the free GPU many people use on Kaggle and Colab."
+  fix: "Ran every suite of the 0.9.2 release there, eager and compiled. The review led to three more fixes."
+  diff: [30170, 0, 25]
+"kornia/kornia#6959":
+  title: distance_transform, timed with a short budget
+  flip: ["148.9 ms, spread 0.0 ms (one call)", "162.1 ms, spread 10.5 ms (at least three)"]
+  cause: "A call slower than the time budget was timed once and published with a spread of 0, as if it were exact."
+  fix: "Keep timing until there are three samples."
+  diff: [51, 4, 3]
+"kornia/kornia#6955":
+  title: Versions saved with a result
+  flip: ["scipy: not recorded", "scipy: 1.18.1"]
+  cause: "Results compare kornia with other libraries, but two of them were missing from the saved versions."
+  fix: "Record SciPy and torchmorph, also when a library does not state its own version."
+  diff: [38, 2, 2]
+"kornia/kornia#6954":
+  title: "\"Slowest kornia op\" in a test file"
+  flip: ["RandomGrayscale@1, a kornia-rs timing", "ColorJiggle@32, a kornia timing"]
+  cause: "The summary looked for names starting with \"kornia\", which also matches kornia-rs, a different library."
+  fix: "Match kornia only. Eight published lines were corrected."
+  diff: [27, 9, 3]
+"capitalone/datacompy#619":
+  title: datacompy compare … > report.txt
+  flip: ["UnicodeEncodeError, even for plain English data", "A complete report in UTF-8"]
+  cause: "The report draws its tables with line characters (─ │ ┌) that the Windows encoding does not have."
+  fix: "Write redirected output as UTF-8."
+  diff: [59, 4, 3]
+"modelscope/evalscope#2220":
+  title: Two new benchmarks
+  nums: [["29", "Indian languages"], ["58,696", "sentences to translate"], ["12,463", "articles to summarize"]]
+  cause: "Most model evaluations leave out most Indian languages."
+  fix: "Added translation and summarization from Google's IndicGenBench, compared with the paper using BLOOMZ-7B."
+  diff: [2426, 0, 18]
+"modelscope/evalscope#2235":
+  title: Two new benchmarks
+  nums: [["42", "languages"], ["589,764", "test questions"], ["1", "run for both culture scores"]]
+  cause: "Translated MMLU does not show if a model fails on the language or on the culture behind the question."
+  fix: "Added Global-MMLU and its Lite version, which score culture-specific and general questions apart."
+  diff: [1966, 7, 16]
+"modelscope/evalscope#2209":
+  title: "Evaluating with temperature 0"
+  flip: ["temperature (=0.0) has to be a strictly positive float", "Runs, and always takes the likeliest word"]
+  cause: "Temperature 0 commonly means \"no randomness\", but transformers refuses it when sampling is on, as in Qwen and Llama."
+  fix: "Turn sampling off when the temperature is 0."
+  diff: [58, 1, 2]
+"modelscope/evalscope#2193":
+  title: New benchmark
+  nums: [["293,179", "questions"], ["10", "Indian languages"], ["2", "scripts, native and Latin"]]
+  cause: "People often type Indian languages in Latin letters, and few benchmarks test that."
+  fix: "Added Sarvam AI's MMLU-Indic, with each language in both scripts, plus English."
+  diff: [774, 0, 10]
+"kellyjonbrazil/jc#918":
+  title: jc --kv < file.txt
+  flip: ["{}", "The parsed file"]
+  cause: "A helper that turns on terminal colors started a second program, which moved to the end of the input first."
+  fix: "Start it without access to the input. The colors still work."
+  diff: [63, 3, 2]
+"kornia/kornia#6899":
+  title: Largest difference from eager mode, ONNX
+  better: lower
+  bars: [["Bilinear", 0.252, 0, "0.252", "0.0000001"], ["Bicubic", 0.228, 0, "0.228", "0"], ["Nearest", 0.988, 0, "0.988", "0"]]
+  max: 1
+  cause: "Exported models cropped with a different method than the one that runs in Python."
+  fix: "Export the same crop."
+  diff: [65, 16, 3]
+"mindee/doctr#2232":
+  title: Words read correctly, IIIT5K, 3,000 words
+  bars: [["MASTER", 67.8, 76.7, "67.8%", "76.7%"], ["SAR", 64.1, 76.1, "64.1%", "76.1%"]]
+  max: 100
+  cause: "A refactor made layers share one activation. The feature extractor keeps each module once, so a step was lost."
+  fix: "Give every layer its own. Found when an invoice came out as \"IN/N/OJUCE\"."
+  diff: [30, 7, 5]
+"kornia/kornia#6816":
+  title: Milliseconds per batch, Tesla T4
+  better: lower
+  bars: [["16 images", 12.11, 8.40, "12.1 ms", "8.4 ms"], ["32 images", 16.25, 13.86, "16.3 ms", "13.9 ms"], ["64 images", 27.85, 24.88, "27.9 ms", "24.9 ms"]]
+  max: 27.85
+  cause: "Every augmentation built its transform matrix on every call, even when nobody read it."
+  fix: "Build it when it is first read. The maintainer measured 22 to 37% faster on an RTX 4090."
+  diff: [130, 7, 4]
+"mauvilsa/jsonargparse#1035":
+  title: "Reading name: Café from a config"
+  flip: ["CafÃ©", "Café"]
+  cause: "Config files were opened in the system's encoding, which on Windows is not UTF-8."
+  fix: "Always save and read UTF-8."
+  diff: [20, 7, 4]
+"EvolvingLMMs-Lab/lmms-eval#1671":
+  title: A STARE question with 2 images
+  flip: ["4 image markers for 2 images", "2 image markers for 2 images"]
+  cause: "The images were added first, and the markers in the text were then counted as more images."
+  fix: "Put each image at its marker."
+  diff: [61, 0, 2]
+"modelscope/evalscope#2085":
+  title: New benchmark
+  nums: [["23", "hard reasoning tasks"], ["4,520", "questions"], ["460 / 460", "answers scored like the official code"]]
+  cause: "Top models have nearly solved BIG-Bench Hard, so it no longer separates them."
+  fix: "Added its harder successor, with DeepMind's own scoring."
+  diff: [1009, 0, 12]
+"modelscope/evalscope#2084":
+  title: Local models on transformers 5.23
+  flip: ["Every sample fails", "Same prompts as on the version before"]
+  cause: "The new release expects messages as plain dictionaries, and evalscope passed its own objects."
+  fix: "Pass dictionaries. 16 common prompt cases match across both versions."
+  diff: [70, 1, 2]
+"EvolvingLMMs-Lab/lmms-eval#1666":
+  title: Which class loads the model
+  flip: ["AutoModel, which cannot write text", "AutoModelForImageTextToText, which can"]
+  cause: "The lookup compared names with classes, so it never matched and always took the fallback."
+  fix: "Look the model up by its config class."
+  diff: [47, 6, 2]
+"EvolvingLMMs-Lab/lmms-eval#1670":
+  title: Six models on a single GPU
+  flip: ["torch.device(\"\") raises an error", "Uses the GPU you chose"]
+  cause: "An empty setting meant for multi-GPU runs was passed on as the name of the device."
+  fix: "Fall back to the chosen device when the setting is empty."
+  diff: [44, 6, 7]
+"ultralytics/ultralytics#27175":
+  title: ONNX YOLO on an RTX 4060, CUDA 12
+  flip: ["onnxruntime-gpu 1.31.1, runs on the CPU", "onnxruntime-gpu 1.26.0, runs on the GPU"]
+  cause: "Auto-install took the newest version, which is built for CUDA 13 and cannot load next to CUDA 12 PyTorch."
+  fix: "Install the last matching version, and tell people how to fix an existing mismatch."
+  diff: [12, 6, 4]
+"EvolvingLMMs-Lab/lmms-eval#1668":
+  title: Any request under transformers 5
+  flip: ["'audios' … is deprecated. Please use 'audio' instead.", "The request runs"]
+  cause: "An empty list of audio was sent with every request, under a name transformers 5 rejects."
+  fix: "Send audio only when there is some, under the name the model accepts."
+  diff: [49, 2, 4]
+"EvolvingLMMs-Lab/lmms-eval#1667":
+  title: Every task checked against the Hub
+  nums: [["14", "STARE tasks"], ["2", "speech translation tasks"], ["2", "MEGA-Bench tasks"]]
+  cause: "These tasks named data splits that do not exist on the Hub, or no longer do, so they failed on loading."
+  fix: "Point each one at data that is there."
+  diff: [32, 19, 19]
+"ultralytics/ultralytics#26624":
+  title: Exporting to TensorRT 11 with torch 2.5.1+cu121
+  flip: ["torch is replaced with 2.14.1, a CPU-only build", "Install refused with the reason, torch untouched"]
+  cause: "A new dependency needs a newer torch, so the installer swapped it in the middle of the export."
+  fix: "Pin the installed torch while installing."
+  diff: [2, 2, 1]

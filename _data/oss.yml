@@ -1,5 +1,17 @@
 # Open-source contributions shown on /open-source/. Newest first. Add a merge by adding an entry to `merged`.
 merged:
+  - {date: 2026-12-24, repo: scikit-learn-contrib/category_encoders, pr: 661, area: Data tools, by: wdm0006, what: "The binary James-Stein encoder sometimes gave every category nearly the same value, as if the feature had no effect."}
+  - {date: 2026-12-24, repo: blackjax-devs/blackjax, pr: 1114, area: Statistics, by: junpenglao, what: "Pathfinder never considered the last step of its search, which is often the best one."}
+  - {date: 2026-12-24, repo: roboflow/rf-detr, pr: 1923, area: Evaluation, by: Borda, what: "F1, precision and recall counted detections inside COCO crowd regions as mistakes (F1 0.584 to 0.605 on a crowd-heavy subset)."}
+  - {date: 2026-12-23, repo: microsoft/FLAML, pr: 1730, area: Evaluation, by: thinkall, what: "Six documented Hugging Face metrics crashed, and chrF was optimized in the wrong direction."}
+  - {date: 2026-12-23, repo: obss/sahi, pr: 1592, area: Data tools, by: onuralpszr, what: "Merging or exporting object masks filled in their holes."}
+  - {date: 2026-12-23, repo: NeuroTechX/moabb, pr: 1456, area: Models, by: bruAristimunha, what: "The TDCA classifier was swamped by its regularization on EEG recorded in volts (one subject: 0.289 to 0.861)."}
+  - {date: 2026-12-23, repo: Unstructured-IO/unstructured, pr: 4978, area: Retrieval, by: cragwolfe, what: "Chunking by title mixed text from different pages even when told to keep pages apart."}
+  - {date: 2026-12-23, repo: feast-dev/feast, pr: 7439, area: Data tools, by: ntkathole, what: "Exports to S3 with more than 1,000 files silently lost every row after the first 1,000 files."}
+  - {date: 2026-12-23, repo: deepset-ai/haystack-core-integrations, pr: 4540, area: Retrieval, by: julian-risch, what: "The Optimum embedders could not load models saved by recent Sentence Transformers versions."}
+  - {date: 2026-12-23, repo: csinva/imodels, pr: 348, area: Models, by: csinva, what: "The Bayesian rule set classifier crashed on small or cleanly separable data, ignored its seed, and took over a minute to start with 8 features."}
+  - {date: 2026-12-23, repo: ludwig-ai/ludwig, pr: 4244, area: Training, by: w4nderlust, what: "The sequence loss skipped the first sample of every batch; with one sample per batch the loss was NaN."}
+  - {date: 2026-12-23, repo: wenet-e2e/wenet, pr: 2860, area: Models, by: pengzhendong, what: "The Efficient Conformer speech models crashed in training and decoding after the attention cache changed format."}
   - {date: 2026-12-23, repo: aurelio-labs/semantic-router, pr: 899, area: Retrieval, by: jamescalam, what: "With Euclidean or Manhattan distance, the router picked the least similar route; scores now rank the closest route first on Postgres, Qdrant and Pinecone."}
   - {date: 2026-12-23, repo: modelscope/evalscope, pr: 2582, area: Evaluation, by: Yunnglin, what: "OlympiadBench left out the shared setup of its physics problems, in 685 of 692 scored English questions."}
   - {date: 2026-12-23, repo: MIC-DKFZ/nnUNet, pr: 3122, area: Training, by: FabianIsensee, what: "The Dice and CE loss trainers mishandled the ignore label: training crashed, or learned to predict foreground everywhere (Dice 0.158 to 0.979 in a synthetic test)."}
@@ -38,18 +50,16 @@ merged:
   - {date: 2026-11-16, repo: modelscope/evalscope, pr: 2085, area: Benchmarks, by: Yunnglin, what: "Added BBEH (BIG-Bench Extra Hard): 23 tasks with DeepMind's official scoring, matching it on all 460 BBEH Mini answers."}
   - {date: 2026-11-16, repo: modelscope/evalscope, pr: 2084, area: Evaluation, by: Yunnglin, what: "Local-model evals failed on every sample after transformers 5.23; caught on the day of the release."}
   - {date: 2026-11-15, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1666, area: Evaluation, by: Luodian, what: "The generic HF chat model loaded an Auto class with no generate()."}
-  - {date: 2026-11-15, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1670, area: Evaluation, by: Luodian, what: "Six vision models crashed on a single GPU."}
+  - {date: 2026-11-15, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1670, area: Evaluation, by: Luodian, what: "Six multimodal models crashed on a single GPU."}
   - {date: 2026-11-13, repo: ultralytics/ultralytics, pr: 27175, area: Deployment, by: glenn-jocher, what: "ONNX models silently ran on the CPU with CUDA 12 PyTorch, because auto-install pulled a CUDA 13 onnxruntime-gpu."}
   - {date: 2026-11-13, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1668, area: Evaluation, by: pufanyi, what: "HF chat models failed every request under transformers 5."}
   - {date: 2026-11-13, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1667, area: Evaluation, by: pufanyi, what: "Checked every task config against the Hugging Face Hub and fixed 18 tasks pointing at data that doesn't exist."}
   - {date: 2026-10-12, repo: ultralytics/ultralytics, pr: 26624, area: Deployment, by: glenn-jocher, what: "TensorRT 11 export let an auto-install replace CUDA PyTorch with a CPU-only build."}
 
 # A selection of the open pull requests. `open_total` is the count of all of them on GitHub.
-open_total: 105
+open_total: 93
 in_review:
   - {repo: modelscope/FunASR, prs: [4245], what: "Paraformer repeated or dropped characters because rounding matched tokens to the wrong audio frames; all 10 errors in the affected test transcripts are gone."}
-  - {repo: NeuroTechX/moabb, prs: [1456], what: "The TDCA classifier was swamped by its regularization on EEG recorded in volts (one subject: 0.289 to 0.861)."}
-  - {repo: wenet-e2e/wenet, prs: [2860], what: "The Efficient Conformer models broke when the attention cache changed format; results match the last working release again."}
   - {repo: EleutherAI/lm-evaluation-harness, prs: [4945, 4947, 4948, 4949, 4950, 4951, 4956, 4957], what: "Tasks that no longer load without the removed dataset scripts, and scoring that penalized correct answers."}
   - {repo: espnet/espnet, prs: [7235, 7236, 7238, 7244], what: "Speech training fixes: a speaker-training penalty that started late, crashes in deep clustering, and dropout left on during evaluation."}
   - {repo: TransformerLensOrg/TransformerLens, prs: [2160, 2161, 2162], what: "Weights missing from saved state, NanoChat's embedding norm, and OPT-350m's narrow embedding."}
