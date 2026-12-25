@@ -9,6 +9,12 @@
   cause: "The search for the spread started where the curve is flat, so the optimizer sometimes stopped at its first step, with no warning."
   fix: "A bracketed root search that always finds the one solution. On real data, 38 of 1,275 fits had been clearly wrong."
   diff: [63, 23, 3]
+"blackjax-devs/blackjax#1119":
+  title: Warmup with a 2x2 matrix as parameter
+  flip: ["ValueError: Incompatible shapes", "Same result as a vector"]
+  cause: "The check for chains that overflowed only looked along the last axis, which is right for vectors only."
+  fix: "Check every axis except the chains. For single numbers, one overflowing chain no longer removes all the others."
+  diff: [83, 2, 2]
 "blackjax-devs/blackjax#1114":
   title: Distance from the best possible score after 5 steps
   better: lower
@@ -71,6 +77,13 @@
   cause: "The rule set classifier listed every subset of features twice, crashed on small or easy data, and ignored random_state."
   fix: "Count one feature at a time, seed everything from one place, and fix the crashes. 10 new tests, all failing before."
   diff: [126, 65, 2]
+"ludwig-ai/ludwig#4273":
+  title: Test accuracy of BERT on movie reviews, mean of 3 runs
+  bars: [["Frozen encoder", 0.606, 0.762], ["Fine-tuned for one epoch", 0.706, 0.799]]
+  max: 1
+  cause: "The mask hid token 2, the padding of Ludwig's own vocabularies. BERT pads with 0 and RoBERTa with 1."
+  fix: "Take the padding id from the tokenizer and save it with the model. Older models keep the mask they were trained with."
+  diff: [85, 2, 3]
 "ludwig-ai/ludwig#4244":
   title: Test accuracy, learning to copy 3 letters, batch size 1
   bars: [["Token accuracy", 0, 0.85, "0.00", "0.85"]]
