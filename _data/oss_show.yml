@@ -78,6 +78,18 @@
   cause: "The sequence loss cut off the first sample of every batch. With one sample per batch nothing was left, and the loss was NaN."
   fix: "Remove the slice, there since the move to PyTorch, so every sample trains the model."
   diff: [19, 1, 2]
+"wenet-e2e/wenet#2900":
+  title: Streaming with use_sdpa turned on
+  flip: ["RuntimeError on the first chunk", "Same output as the full utterance"]
+  cause: "Streaming passes an empty mask that means no mask. The fast attention read it as a real one."
+  fix: "Convert the mask before the encoder layers, as offline decoding already did. 18 of the 20 new tests fail without it."
+  diff: [99, 0, 2]
+"wenet-e2e/wenet#2899":
+  title: Branchformer with one of its two branches
+  flip: ["Crashes when a branch is left out", "Trains, and streams the same output"]
+  cause: "A layer without one branch had no cache to return for it, but the encoder expects one from every layer."
+  fix: "Return a cache of zeros in the shape the other layers use. 28 of the 42 new tests fail without it."
+  diff: [111, 0, 2]
 "wenet-e2e/wenet#2898":
   title: E-Branchformer, streamed in chunks or decoded at once
   flip: ["Outputs differ by 22-23%", "Outputs match (relative difference 6e-7)"]
