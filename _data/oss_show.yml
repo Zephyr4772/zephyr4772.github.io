@@ -9,6 +9,12 @@
   cause: "The search for the spread started where the curve is flat, so the optimizer sometimes stopped at its first step, with no warning."
   fix: "A bracketed root search that always finds the one solution. On real data, 38 of 1,275 fits had been clearly wrong."
   diff: [63, 23, 3]
+"open-compass/VLMEvalKit#1997":
+  title: Scoring WeMath with pandas 3
+  flip: ["AttributeError: no attribute '_append'", "Same scores as pandas 2"]
+  cause: "pandas 3 removed a private function the scoring used, and gave text columns a new type that two checks did not know."
+  fix: "Use pd.concat, and check for columns that are not numbers. It works on pandas 2 and 3."
+  diff: [4, 4, 3]
 "blackjax-devs/blackjax#1119":
   title: Warmup with a 2x2 matrix as parameter
   flip: ["ValueError: Incompatible shapes", "Same result as a vector"]

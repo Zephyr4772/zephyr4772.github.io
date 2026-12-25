@@ -1,5 +1,6 @@
 # Open-source contributions shown on /open-source/. Newest first. Add a merge by adding an entry to `merged`.
 merged:
+  - {date: 2026-12-25, repo: open-compass/VLMEvalKit, pr: 1997, area: Benchmarks, by: ssiq, what: "The WeMath benchmark could not be scored with pandas 3, and failed judge calls were counted as 0."}
   - {date: 2026-12-25, repo: blackjax-devs/blackjax, pr: 1119, area: Statistics, by: junpenglao, what: "The ChEES sampler warmup crashed when a model parameter was a matrix, and could tune wrongly for single numbers."}
   - {date: 2026-12-25, repo: ludwig-ai/ludwig, pr: 4273, area: Training, by: w4nderlust, what: "Pretrained text models such as BERT read the padding as if it were text."}
   - {date: 2026-12-25, repo: wenet-e2e/wenet, pr: 2900, area: Models, by: pengzhendong, what: "Speech models could not stream with PyTorch's fast attention turned on: every encoder crashed on the first chunk."}
