@@ -9,6 +9,25 @@
   cause: "The search for the spread started where the curve is flat, so the optimizer sometimes stopped at its first step, with no warning."
   fix: "A bracketed root search that always finds the one solution. On real data, 38 of 1,275 fits had been clearly wrong."
   diff: [63, 23, 3]
+"fangwei123456/spikingjelly#906":
+  title: Output spikes that differ when 16 steps are passed in pieces
+  better: lower
+  bars: [["Pieces of 8 steps", 1.2, 0, "1.2%", "0%"], ["Pieces of 4 steps", 3.4, 0, "3.4%", "0%"], ["Pieces of 1 step", 9.9, 0, "9.9%", "0%"]]
+  cause: "The neuron looks back at its last inputs, but in multi-step mode it neither read nor saved them between calls."
+  fix: "Carry the last inputs from one call to the next until reset. Older ones are released, so memory stays flat."
+  diff: [169, 20, 6]
+"MIC-DKFZ/nnUNet#3125":
+  title: Multi-GPU training with six loss trainers
+  flip: ["Crash in the second step", "All six train"]
+  cause: "The lowest resolution output had weight 0, so its layer got no gradient, and distributed training stops when that happens."
+  fix: "Share the main trainer's weights, which already avoid this, instead of keeping a copy without the workaround."
+  diff: [165, 86, 6]
+"MIC-DKFZ/nnUNet#3124":
+  title: Best model when a declared label never occurs
+  flip: ["IndexError, or a worse model", "The best model"]
+  cause: "The score of a missing label is NaN, which made the average NaN, and the models were ranked by that."
+  fix: "Average only over labels that occur in the data, as nnU-Net's model hub already did."
+  diff: [137, 10, 5]
 "open-compass/VLMEvalKit#1997":
   title: Scoring WeMath with pandas 3
   flip: ["AttributeError: no attribute '_append'", "Same scores as pandas 2"]

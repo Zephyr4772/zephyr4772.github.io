@@ -1,5 +1,8 @@
 # Open-source contributions shown on /open-source/. Newest first. Add a merge by adding an entry to `merged`.
 merged:
+  - {date: 2026-12-25, repo: fangwei123456/spikingjelly, pr: 906, area: Models, by: AllenYolk, what: "The SlidingPSN neuron forgot earlier inputs when a long sequence was passed in pieces."}
+  - {date: 2026-12-25, repo: MIC-DKFZ/nnUNet, pr: 3125, area: Training, by: FabianIsensee, what: "Six loss trainers crashed in the second step of multi-GPU training without torch.compile."}
+  - {date: 2026-12-25, repo: MIC-DKFZ/nnUNet, pr: 3124, area: Evaluation, by: FabianIsensee, what: "The search for the best model crashed or picked a worse one when a declared label never occurs in the data."}
   - {date: 2026-12-25, repo: open-compass/VLMEvalKit, pr: 1997, area: Benchmarks, by: ssiq, what: "The WeMath benchmark could not be scored with pandas 3, and failed judge calls were counted as 0."}
   - {date: 2026-12-25, repo: blackjax-devs/blackjax, pr: 1119, area: Statistics, by: junpenglao, what: "The ChEES sampler warmup crashed when a model parameter was a matrix, and could tune wrongly for single numbers."}
   - {date: 2026-12-25, repo: ludwig-ai/ludwig, pr: 4273, area: Training, by: w4nderlust, what: "Pretrained text models such as BERT read the padding as if it were text."}
@@ -63,7 +66,7 @@ merged:
   - {date: 2026-10-12, repo: ultralytics/ultralytics, pr: 26624, area: Deployment, by: glenn-jocher, what: "TensorRT 11 export let an auto-install replace CUDA PyTorch with a CPU-only build."}
 
 # A selection of the open pull requests. `open_total` is the count of all of them on GitHub.
-open_total: 100
+open_total: 97
 in_review:
   - {repo: modelscope/FunASR, prs: [4245], what: "Paraformer repeated or dropped characters because rounding matched tokens to the wrong audio frames; all 10 errors in the affected test transcripts are gone."}
   - {repo: EleutherAI/lm-evaluation-harness, prs: [4945, 4947, 4948, 4949, 4950, 4951, 4956, 4957], what: "Tasks that no longer load without the removed dataset scripts, and scoring that penalized correct answers."}
@@ -71,7 +74,6 @@ in_review:
   - {repo: TransformerLensOrg/TransformerLens, prs: [2160, 2161, 2162], what: "Weights missing from saved state, NanoChat's embedding norm, and OPT-350m's narrow embedding."}
   - {repo: arcee-ai/mergekit, prs: [758, 759, 760], what: "Model merges that used the wrong final layers, lost precision, or crashed on tokenizers with gaps, like Yi."}
   - {repo: pyro-ppl/pyro, prs: [3554, 3555, 3556], what: "Wrong estimates in experiment design and importance weighting, and a missing gradient check."}
-  - {repo: MIC-DKFZ/nnUNet, prs: [3124, 3125], what: "Configuration search with labels that never occur, and multi-GPU training without torch.compile."}
   - {repo: open-compass/VLMEvalKit, prs: [1947], what: "Omni3DBench could never match its upper-case answers (S, NE, W), scored padded or period-ended answers wrong, and read \"unknown\" as \"no\"."}
   - {repo: vllm-project/guidellm, prs: [1668], what: "Per-modality token rates ignored the measurement window (text output tok/s 17.6% high on an 8-stream run), and per-request totals pooled input and output instead of adding them."}
   - {repo: simonw/sqlite-utils, prs: [982], what: "CSV exports redirected on Windows ended rows in CR CR LF and weren't UTF-8, so sqlite-utils couldn't insert its own export."}
