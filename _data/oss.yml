@@ -1,5 +1,9 @@
 # Open-source contributions shown on /open-source/. Newest first. Add a merge by adding an entry to `merged`.
 merged:
+  - {date: 2026-12-25, repo: uber/causalml, pr: 1159, area: Statistics, by: jeongyoonlee, what: "The instrumental-variable learner ignored its instrument: with a true effect of 1 it returned -0.28 (now 1.03)."}
+  - {date: 2026-12-25, repo: uber/causalml, pr: 1157, area: Statistics, by: jeongyoonlee, what: "The R-learner's confidence interval was too narrow when comparing several treatments."}
+  - {date: 2026-12-25, repo: NeuroTechX/moabb, pr: 1467, area: Models, by: bruAristimunha, what: "One flat EEG channel dropped three brain-signal classifiers to chance level, with no warning."}
+  - {date: 2026-12-25, repo: braindecode/braindecode, pr: 1985, area: Models, by: bruAristimunha, what: "Two attention modules for EEG models returned NaN in half precision or after a strong artifact."}
   - {date: 2026-12-25, repo: fangwei123456/spikingjelly, pr: 906, area: Models, by: AllenYolk, what: "The SlidingPSN neuron forgot earlier inputs when a long sequence was passed in pieces."}
   - {date: 2026-12-25, repo: MIC-DKFZ/nnUNet, pr: 3125, area: Training, by: FabianIsensee, what: "Six loss trainers crashed in the second step of multi-GPU training without torch.compile."}
   - {date: 2026-12-25, repo: MIC-DKFZ/nnUNet, pr: 3124, area: Evaluation, by: FabianIsensee, what: "The search for the best model crashed or picked a worse one when a declared label never occurs in the data."}
@@ -66,7 +70,7 @@ merged:
   - {date: 2026-10-12, repo: ultralytics/ultralytics, pr: 26624, area: Deployment, by: glenn-jocher, what: "TensorRT 11 export let an auto-install replace CUDA PyTorch with a CPU-only build."}
 
 # A selection of the open pull requests. `open_total` is the count of all of them on GitHub.
-open_total: 97
+open_total: 93
 in_review:
   - {repo: modelscope/FunASR, prs: [4245], what: "Paraformer repeated or dropped characters because rounding matched tokens to the wrong audio frames; all 10 errors in the affected test transcripts are gone."}
   - {repo: EleutherAI/lm-evaluation-harness, prs: [4945, 4947, 4948, 4949, 4950, 4951, 4956, 4957], what: "Tasks that no longer load without the removed dataset scripts, and scoring that penalized correct answers."}

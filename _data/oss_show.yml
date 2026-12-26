@@ -9,6 +9,32 @@
   cause: "The search for the spread started where the curve is flat, so the optimizer sometimes stopped at its first step, with no warning."
   fix: "A bracketed root search that always finds the one solution. On real data, 38 of 1,275 fits had been clearly wrong."
   diff: [63, 23, 3]
+"uber/causalml#1159":
+  title: Estimated effect with hidden confounding, true effect 1
+  flip: ["-0.28", "1.03"]
+  cause: "The effect model was weighted by a term that contains each unit's own treatment, which is what an instrument should avoid."
+  fix: "Weight by the share of people who follow their assignment, and correct the error bars. Averages over 100 simulated datasets."
+  diff: [191, 23, 4]
+"uber/causalml#1157":
+  title: How often the 95% interval contains the true effect
+  bars: [["1 treatment", 94.8, 94.8, "94.8%", "94.8%"], ["2 treatments", 91.5, 95.8, "91.5%", "95.8%"], ["4 treatments", 86.5, 93.8, "86.5%", "93.8%"]]
+  max: 100
+  cause: "The rows of the other treatments were counted as controls, so the estimate looked more certain than it was."
+  fix: "Use only the rows of the treatment and the control, as the other learners do."
+  diff: [51, 4, 3]
+"NeuroTechX/moabb#1467":
+  title: Accuracy with one flat channel, 12 classes
+  bars: [["TRCA", 0.083, 0.889], ["TRCA_R", 0.083, 0.891], ["SSCOR", 0.083, 0.883]]
+  max: 1
+  cause: "A flat channel turns the filter search into 0/0, and rounding noise could win with a filter that holds no signal."
+  fix: "Search only the directions where the data varies. Results on data without such channels stay the same."
+  diff: [111, 18, 3]
+"braindecode/braindecode#1985":
+  title: EEG model in half precision with CAT attention
+  flip: ["NaN in 3 of 4 batches", "Finite"]
+  cause: "The entropy term computed 0 times log(0), or divided by a spread of 0."
+  fix: "Use log_softmax, and guard the scaling when all values are nearly equal."
+  diff: [40, 15, 3]
 "fangwei123456/spikingjelly#906":
   title: Output spikes that differ when 16 steps are passed in pieces
   better: lower
