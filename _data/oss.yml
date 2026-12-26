@@ -1,5 +1,7 @@
 # Open-source contributions shown on /open-source/. Newest first. Add a merge by adding an entry to `merged`.
 merged:
+  - {date: 2026-12-26, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1986, area: Benchmarks, by: Luodian, what: "The HiPhO physics benchmark showed models the examiners' marking scheme, which often states the answer, on 181 of 360 questions."}
+  - {date: 2026-12-26, repo: modelscope/FunASR, pr: 4245, area: Models, by: LauraGPT, what: "Paraformer speech recognition repeated or dropped characters because rounding matched tokens to the wrong audio frames."}
   - {date: 2026-12-25, repo: uber/causalml, pr: 1159, area: Statistics, by: jeongyoonlee, what: "The instrumental-variable learner ignored its instrument: with a true effect of 1 it returned -0.28 (now 1.03)."}
   - {date: 2026-12-25, repo: uber/causalml, pr: 1157, area: Statistics, by: jeongyoonlee, what: "The R-learner's confidence interval was too narrow when comparing several treatments."}
   - {date: 2026-12-25, repo: NeuroTechX/moabb, pr: 1467, area: Models, by: bruAristimunha, what: "One flat EEG channel dropped three brain-signal classifiers to chance level, with no warning."}
@@ -70,9 +72,8 @@ merged:
   - {date: 2026-10-12, repo: ultralytics/ultralytics, pr: 26624, area: Deployment, by: glenn-jocher, what: "TensorRT 11 export let an auto-install replace CUDA PyTorch with a CPU-only build."}
 
 # A selection of the open pull requests. `open_total` is the count of all of them on GitHub.
-open_total: 93
+open_total: 92
 in_review:
-  - {repo: modelscope/FunASR, prs: [4245], what: "Paraformer repeated or dropped characters because rounding matched tokens to the wrong audio frames; all 10 errors in the affected test transcripts are gone."}
   - {repo: EleutherAI/lm-evaluation-harness, prs: [4945, 4947, 4948, 4949, 4950, 4951, 4956, 4957], what: "Tasks that no longer load without the removed dataset scripts, and scoring that penalized correct answers."}
   - {repo: espnet/espnet, prs: [7235, 7236, 7238, 7244], what: "Speech training fixes: a speaker-training penalty that started late, crashes in deep clustering, and dropout left on during evaluation."}
   - {repo: TransformerLensOrg/TransformerLens, prs: [2160, 2161, 2162], what: "Weights missing from saved state, NanoChat's embedding norm, and OPT-350m's narrow embedding."}

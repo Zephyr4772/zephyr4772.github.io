@@ -9,6 +9,18 @@
   cause: "The search for the spread started where the curve is flat, so the optimizer sometimes stopped at its first step, with no warning."
   fix: "A bracketed root search that always finds the one solution. On real data, 38 of 1,275 fits had been clearly wrong."
   diff: [63, 23, 3]
+"EvolvingLMMs-Lab/lmms-eval#1986":
+  title: Questions that showed the model the marking scheme
+  flip: ["181 of 360", "0 of 360"]
+  cause: "The prompt included the dataset's grading notes. In 95 questions they contain a reference answer word for word."
+  fix: "Send only the information, context and question, as in the benchmark's paper."
+  diff: [36, 3, 3]
+"modelscope/FunASR#4245":
+  title: Wrong characters in the 3 affected transcripts, batches of 8
+  flip: ["10", "0"]
+  cause: "One audio frame can complete two tokens, but it was listed once, so every later token moved up by one place."
+  fix: "Look up the frame where each token ends. The maintainer added handling for silent input in the ONNX export."
+  diff: [96, 99, 2]
 "uber/causalml#1159":
   title: Estimated effect with hidden confounding, true effect 1
   flip: ["-0.28", "1.03"]
