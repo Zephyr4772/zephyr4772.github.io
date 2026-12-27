@@ -1,5 +1,11 @@
 # Open-source contributions shown on /open-source/. Newest first. Add a merge by adding an entry to `merged`.
 merged:
+  - {date: 2026-12-26, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1997, area: Evaluation, by: Luodian, what: "Four judge-scored tasks could not record a score: two gave every sample 0 and two crashed on the first sample."}
+  - {date: 2026-12-26, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1996, area: Benchmarks, by: Luodian, what: "The SynthDoG text-reading benchmark reported a sum instead of an average, and a perfect transcription could not get full marks."}
+  - {date: 2026-12-26, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1995, area: Evaluation, by: Luodian, what: "LiveXiv marked correct answers wrong unless they started with the option letter (24 of 60 to 40 of 60 on the same replies)."}
+  - {date: 2026-12-26, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1988, area: Benchmarks, by: Luodian, what: "MME-CoT listed empty table cells as answer options named nan, in all 1,130 prompts."}
+  - {date: 2026-12-26, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1984, area: Benchmarks, by: Luodian, what: "OlympiadBench left out the shared setup of its physics problems, in 685 of 692 English questions of one task."}
+  - {date: 2026-12-26, repo: Farama-Foundation/Minari, pr: 427, area: Data tools, by: jkterry1, what: "Printing an episode crashed if it was stored without extra info in the default file format."}
   - {date: 2026-12-26, repo: EvolvingLMMs-Lab/lmms-eval, pr: 1986, area: Benchmarks, by: Luodian, what: "The HiPhO physics benchmark showed models the examiners' marking scheme, which often states the answer, on 181 of 360 questions."}
   - {date: 2026-12-26, repo: modelscope/FunASR, pr: 4245, area: Models, by: LauraGPT, what: "Paraformer speech recognition repeated or dropped characters because rounding matched tokens to the wrong audio frames."}
   - {date: 2026-12-25, repo: uber/causalml, pr: 1159, area: Statistics, by: jeongyoonlee, what: "The instrumental-variable learner ignored its instrument: with a true effect of 1 it returned -0.28 (now 1.03)."}
@@ -72,7 +78,7 @@ merged:
   - {date: 2026-10-12, repo: ultralytics/ultralytics, pr: 26624, area: Deployment, by: glenn-jocher, what: "TensorRT 11 export let an auto-install replace CUDA PyTorch with a CPU-only build."}
 
 # A selection of the open pull requests. `open_total` is the count of all of them on GitHub.
-open_total: 92
+open_total: 86
 in_review:
   - {repo: EleutherAI/lm-evaluation-harness, prs: [4945, 4947, 4948, 4949, 4950, 4951, 4956, 4957], what: "Tasks that no longer load without the removed dataset scripts, and scoring that penalized correct answers."}
   - {repo: espnet/espnet, prs: [7235, 7236, 7238, 7244], what: "Speech training fixes: a speaker-training penalty that started late, crashes in deep clustering, and dropout left on during evaluation."}

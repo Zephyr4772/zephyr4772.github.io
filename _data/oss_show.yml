@@ -9,6 +9,44 @@
   cause: "The search for the spread started where the curve is flat, so the optimizer sometimes stopped at its first step, with no warning."
   fix: "A bracketed root search that always finds the one solution. On real data, 38 of 1,275 fits had been clearly wrong."
   diff: [63, 23, 3]
+"EvolvingLMMs-Lab/lmms-eval#1997":
+  title: Image descriptions rated by a judge model
+  flip: ["KeyError: 'answer'", "30 of 30 rated"]
+  cause: "The judge was asked to compare with a reference answer that the dataset does not have, and no longer saw the image."
+  fix: "Send the image to the judge again, and record its verdict. The two tasks with private data are covered by unit tests only."
+  diff: [105, 116, 9]
+"EvolvingLMMs-Lab/lmms-eval#1996":
+  title: Score when the reply is the reference text itself
+  bars: [["Per page, English", 0.963, 1.0], ["Per page, Chinese", 0.9836, 1.0]]
+  max: 1
+  cause: "The reply was lowercased but the reference was not. The task also reported the sum over 500 pages, 481.52 instead of 1."
+  fix: "Keep the case, compare matching fields and report the mean."
+  diff: [15, 6, 2]
+"EvolvingLMMs-Lab/lmms-eval#1995":
+  title: Correct answers on the same 60 replies
+  bars: [["LiveXiv tables", 24, 40]]
+  max: 60
+  cause: "The scorer took the first capital letter of the reply, so a sentence starting with To was read as option T."
+  fix: "Use the project's shared answer reader. 16 replies went from wrong to right, none the other way."
+  diff: [38, 28, 5]
+"EvolvingLMMs-Lab/lmms-eval#1988":
+  title: Prompts that listed nan as an answer option
+  flip: ["1,130 of 1,130", "0 of 1,130"]
+  cause: "The dataset fills unused option columns with the text nan, and the task showed them to the model."
+  fix: "Show only the real options."
+  diff: [24, 11, 2]
+"EvolvingLMMs-Lab/lmms-eval#1984":
+  title: Physics questions without their setup
+  flip: ["685 of 692", "0 of 692"]
+  cause: "The field with the shared setup of a problem was never added to the prompt."
+  fix: "Put it before the question, as the benchmark's own code does, and send all images."
+  diff: [71, 1, 4]
+"Farama-Foundation/Minari#427":
+  title: Printing an episode stored without infos
+  flip: ["AttributeError", "Works"]
+  cause: "The HDF5 format returned None for missing infos, where the other formats return an empty dictionary."
+  fix: "Return an empty dictionary there too, which also covers datasets already on disk."
+  diff: [31, 1, 2]
 "EvolvingLMMs-Lab/lmms-eval#1986":
   title: Questions that showed the model the marking scheme
   flip: ["181 of 360", "0 of 360"]
