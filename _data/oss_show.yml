@@ -9,6 +9,32 @@
   cause: "The search for the spread started where the curve is flat, so the optimizer sometimes stopped at its first step, with no warning."
   fix: "A bracketed root search that always finds the one solution. On real data, 38 of 1,275 fits had been clearly wrong."
   diff: [63, 23, 3]
+"scikit-learn-contrib/category_encoders#681":
+  title: Failed fits on samples of census data
+  flip: ["6 of 96", "0 of 96"]
+  cause: "When a column carries no signal, the estimated variance between its categories is exactly 0, and the fit raised an error."
+  fix: "Encode such a column to 0, as a constant target already does."
+  diff: [23, 2, 3]
+"Farama-Foundation/PettingZoo#1624":
+  title: Waiting players shown legal moves, Texas Hold'em
+  flip: ["1,077 of 1,077", "0 of 1,077"]
+  cause: "The mask of legal moves ignored which player asked for it. It also stayed filled in after an illegal move ended the hand."
+  fix: "Fill it in only for the player on turn while the hand is still going. Normal play is unchanged."
+  diff: [173, 59, 20]
+"scikit-learn-contrib/category_encoders#680":
+  title: Prediction error for categories seen once (Brier score, lower is better)
+  bars: [["Amazon RESOURCE", 0.1161, 0.0651], ["Amazon MGR_ID", 0.084, 0.0528], ["Adult fnlwgt", 0.2937, 0.1762]]
+  max: 0.3
+  cause: "One observation has no measurable variance. The code used 0, so its value was taken as exact."
+  fix: "Pool the variance over all categories, and weight categories by how reliable they are."
+  diff: [115, 52, 3]
+"the-dual-space/pymoo#845":
+  title: Reference points that are not optimal
+  bars: [["DTLZ7, 4 objectives", 84, 0, "84%", "0%"], ["WFG2, 2 objectives", 60, 0, "60%", "0%"], ["DTLZ7, 2 objectives", 51, 0, "51%", "0%"]]
+  max: 100
+  cause: "These problems have gaps in their best front, but the reference was sampled across the gaps too."
+  fix: "Find the optimal stretches and sample only those. Three problems that crashed now return a front."
+  diff: [171, 16, 5]
 "EvolvingLMMs-Lab/lmms-eval#1997":
   title: Image descriptions rated by a judge model
   flip: ["KeyError: 'answer'", "30 of 30 rated"]
