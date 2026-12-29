@@ -2,6 +2,12 @@
 # One figure each: `bars` (rows of [label, before, after] with optional display texts), `flip` ([before, after]) or `nums` ([number, label]).
 # `max` is the full width of a bar; without it each row is scaled to its own larger value. `diff` is [added, deleted, files].
 
+"decoderesearch/circuit-tracer#144":
+  title: "Intervening on layer 0 while generating"
+  flip: ["crash", "runs"]
+  cause: "On layer 0 the code waited for a step that never comes. The other three cases were an empty list, a layer given as a tensor, and 1-D tokens."
+  fix: "Wait for the layer's input first, and handle the other three cases. Checked with 798 combinations of calls on both backends."
+  diff: [117, 2, 3]
 "scikit-learn-contrib/category_encoders#661":
   title: Difference between categories the encoding keeps
   bars: [["10 categories", 0.832, 0.832], ["50", 0.727, 0.727], ["100", 0.020, 0.718, "0.020", "0.718"], ["200", 0.709, 0.709]]
