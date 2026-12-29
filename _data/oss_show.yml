@@ -9,6 +9,54 @@
   cause: "The search for the spread started where the curve is flat, so the optimizer sometimes stopped at its first step, with no warning."
   fix: "A bracketed root search that always finds the one solution. On real data, 38 of 1,275 fits had been clearly wrong."
   diff: [63, 23, 3]
+"EvolvingLMMs-Lab/lmms-eval#2100":
+  title: "Reply that rules out A, then ends on B"
+  flip: ["A", "B"]
+  cause: "These tasks only used the reader for short replies, which takes the first stated letter."
+  fix: "Look for a stated final answer first. Short replies are read as before."
+  diff: [100, 58, 36]
+"EvolvingLMMs-Lab/lmms-eval#2099":
+  title: "Variant tasks that load"
+  flip: ["0 of 10", "10 of 10"]
+  cause: "The variants called functions that only the parent task had. One also shuffled columns that do not exist."
+  fix: "Import them, and handle every row: checked on 879 and 1,337 questions."
+  diff: [313, 126, 11]
+"EvolvingLMMs-Lab/lmms-eval#2078":
+  title: "\"The answer is C.\" was read as"
+  flip: ["A", "C"]
+  cause: "One parser took the first capital A to D, and found the A in ANSWER. Two took the article in \"A closer look\"."
+  fix: "Use the shared reader for stated answers first."
+  diff: [21, 3, 7]
+"EvolvingLMMs-Lab/lmms-eval#2077":
+  title: "The numbered-options task"
+  flip: ["crash", "loads"]
+  cause: "It called functions that only the parent task had, and its scorer looked for letters."
+  fix: "Import the functions, and read the option number that a reply states."
+  diff: [91, 58, 3]
+"wenet-e2e/wenet#2923":
+  title: "Streaming with rotary attention"
+  flip: ["crash", "runs"]
+  cause: "Positions had the wrong shape and covered cached frames, and the cache was returned in another order than documented."
+  fix: "Rotate only the new chunk, and return the documented shape."
+  diff: [24, 16, 4]
+"lenskit/lkpy#1296":
+  title: "List with an unknown item"
+  flip: ["crash", "scored"]
+  cause: "Rows of unknown items were dropped, but their rank weights were kept."
+  fix: "Drop both. The other items keep the weights of their original ranks."
+  diff: [18, 4, 2]
+"Neywa-Labs/mlx-audio#1361":
+  title: "How \"1,200 km\" was read aloud"
+  flip: ["onetwo hundred", "twelve hundred"]
+  cause: "Only the digits after the last comma were converted, and the rest was glued on."
+  fix: "Read a comma-grouped number as one number."
+  diff: [84, 19, 2]
+"roboflow/trackers#698":
+  title: "Frames with a kept ID, still object at 0.5 FPS"
+  flip: ["0 of 6", "5 of 6"]
+  cause: "Old tracks were removed before matching, even if they were updated on the previous frame."
+  fix: "Never remove a track for a gap of one frame."
+  diff: [99, 15, 6]
 "scikit-learn-contrib/category_encoders#681":
   title: Failed fits on samples of census data
   flip: ["6 of 96", "0 of 96"]
