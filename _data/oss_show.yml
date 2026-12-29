@@ -9,6 +9,12 @@
   cause: "The search for the spread started where the curve is flat, so the optimizer sometimes stopped at its first step, with no warning."
   fix: "A bracketed root search that always finds the one solution. On real data, 38 of 1,275 fits had been clearly wrong."
   diff: [63, 23, 3]
+"decoderesearch/circuit-tracer#143":
+  title: "Same next token as Hugging Face, 372 tokens"
+  flip: ["50.8%", "100%"]
+  cause: "Rotary buffers were shared across all layers, but Gemma 3 has one kind for local layers and another for global ones."
+  fix: "Share them only between layers of the same kind."
+  diff: [49, 10, 2]
 "EvolvingLMMs-Lab/lmms-eval#2100":
   title: "Reply that rules out A, then ends on B"
   flip: ["A", "B"]
