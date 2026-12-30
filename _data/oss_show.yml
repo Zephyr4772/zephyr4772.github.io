@@ -2,6 +2,42 @@
 # One figure each: `bars` (rows of [label, before, after] with optional display texts), `flip` ([before, after]) or `nums` ([number, label]).
 # `max` is the full width of a bar; without it each row is scaled to its own larger value. `diff` is [added, deleted, files].
 
+"recommenders-team/recommenders#2516":
+  title: "Predictions for users in another order"
+  flip: ["wrong user", "right user"]
+  cause: "It looked up each user by position in the training data instead of in the request."
+  fix: "Use the position in the request."
+  diff: [33, 11, 2]
+"the-dual-space/pymoo#862":
+  title: "Runs that reach a valid solution"
+  flip: ["20 of 45", "45 of 45"]
+  cause: "All invalid solutions got the same score, so it saw nothing to improve."
+  fix: "Rank them by how much they violate the constraints."
+  diff: [87, 9, 2]
+"the-dual-space/pymoo#865":
+  title: "R-metric with weights"
+  flip: ["crash", "runs"]
+  cause: "The check for missing weights failed on arrays, and lists were repeated instead of multiplied."
+  fix: "Convert the weights to an array first."
+  diff: [28, 2, 2]
+"the-dual-space/pymoo#863":
+  title: "One solution at a time"
+  flip: ["hangs", "runs"]
+  cause: "The lines that ask for the next solution were inside a block that never runs."
+  fix: "Move them out of that block."
+  diff: [45, 4, 2]
+"recommenders-team/recommenders#2517":
+  title: "Asking for 10 recommendations"
+  flip: ["5 items", "10 items"]
+  cause: "The table was shortened to its first five rows before links were added."
+  fix: "Keep all rows."
+  diff: [40, 6, 2]
+"wenet-e2e/wenet#2965":
+  title: "Conformer, alone and in a batch"
+  flip: ["different", "same"]
+  cause: "The padding became non-zero again before a convolution that reads past the end."
+  fix: "Set the padding to zero again before that convolution."
+  diff: [72, 0, 2]
 "modelscope/FunASR#4472":
   title: "Python 3.12 without setuptools"
   flip: ["not registered", "loads"]
