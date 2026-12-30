@@ -2,6 +2,12 @@
 # One figure each: `bars` (rows of [label, before, after] with optional display texts), `flip` ([before, after]) or `nums` ([number, label]).
 # `max` is the full width of a bar; without it each row is scaled to its own larger value. `diff` is [added, deleted, files].
 
+"modelscope/FunASR#4472":
+  title: "Python 3.12 without setuptools"
+  flip: ["not registered", "loads"]
+  cause: "Nineteen files used distutils, a module that Python 3.12 removed."
+  fix: "Remove the outdated version checks that needed it."
+  diff: [73, 271, 20]
 "embeddings-benchmark/mteb#6473":
   title: "Emotion test data for Chinese"
   flip: ["92 texts", "2,642 texts"]
