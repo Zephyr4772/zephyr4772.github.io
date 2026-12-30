@@ -2,6 +2,72 @@
 # One figure each: `bars` (rows of [label, before, after] with optional display texts), `flip` ([before, after]) or `nums` ([number, label]).
 # `max` is the full width of a bar; without it each row is scaled to its own larger value. `diff` is [added, deleted, files].
 
+"embeddings-benchmark/mteb#6473":
+  title: "Emotion test data for Chinese"
+  flip: ["92 texts", "2,642 texts"]
+  cause: "The data dropped texts with fewer than three words, counted by spaces. Chinese doesn't put spaces between words."
+  fix: "Take the Chinese data from the authors' own release, pinned to a commit."
+  diff: [68, 53, 2]
+"braindecode/braindecode#2074":
+  title: "Attention over time in the CAT block"
+  flip: ["flat", "varies"]
+  cause: "The maximum was taken over time instead of over the channels."
+  fix: "Take it over the channels, as in the paper. Old checkpoints still load."
+  diff: [22, 2, 3]
+"embeddings-benchmark/mteb#6471":
+  title: "English to French in DiaBlaBitextMining"
+  flip: ["never tested", "tested"]
+  cause: "Both subsets held the same 5,748 rows in the same direction."
+  fix: "A new version with the second direction reversed and 304 ambiguous pairs removed."
+  diff: [134, 3, 3]
+"wenet-e2e/wenet#2950":
+  title: "One recording, alone and in a batch"
+  flip: ["different", "same"]
+  cause: "Three parts of the Efficient Conformer mixed padding into the real frames."
+  fix: "Mask the padding in all three. 16 tests failed before the fix."
+  diff: [71, 11, 4]
+"uber/causalml#1265":
+  title: "95% interval, effect varies with compliance"
+  flip: ["59% contain it", "95% contain it"]
+  cause: "It averaged the effect over everyone, with an error estimate that belonged to neither that average nor the compliers."
+  fix: "Return the effect among compliers with its own variance, checked on 300 simulated datasets."
+  diff: [492, 142, 4]
+"the-dual-space/pymoo#861":
+  title: "KKTPM on a problem without constraints"
+  flip: ["crash", "runs"]
+  cause: "It always ran a step that needs at least one constraint."
+  fix: "Skip that step when there are none."
+  diff: [44, 5, 2]
+"the-dual-space/pymoo#860":
+  title: "Constraints as a penalty, two objectives"
+  flip: ["crash", "runs"]
+  cause: "The penalty had the wrong shape, and missing constraints were not handled."
+  fix: "Add each solution's own penalty to every objective. 24 of 26 tests failed before the fix."
+  diff: [114, 8, 4]
+"the-dual-space/pymoo#859":
+  title: "Run with an evaluation limit"
+  flip: ["never stops", "stops"]
+  cause: "A wrapper kept its own evaluation counter, which stayed at zero."
+  fix: "Read and write the counter of the wrapped evaluator."
+  diff: [69, 8, 2]
+"modelscope/FunASR#4451":
+  title: "300 segments, 8 speakers, repeated runs"
+  flip: ["8 of 12 change", "0 of 12 change"]
+  cause: "The clustering step started from a random point without a fixed seed."
+  fix: "Fix the seed and use ten starts."
+  diff: [24, 1, 2]
+"braindecode/braindecode#2044":
+  title: "Window size of 0"
+  flip: ["fails later", "clear error"]
+  cause: "This function was left out when the others got a check."
+  fix: "Use the same check as the other windowing functions."
+  diff: [26, 1, 3]
+"csinva/imodels#357":
+  title: "Datasets with 10% or 20% positives"
+  flip: ["all 48 fail", "they train"]
+  cause: "Its default rule could only vote for the rare class, unlike in the paper."
+  fix: "Follow the paper for the default rule, the abstaining samples and the weights."
+  diff: [266, 158, 5]
 "decoderesearch/circuit-tracer#144":
   title: "Intervening on layer 0 while generating"
   flip: ["crash", "runs"]

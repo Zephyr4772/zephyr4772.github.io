@@ -1,5 +1,16 @@
 # Open-source contributions shown on /open-source/. Newest first. Add a merge by adding an entry to `merged`.
 merged:
+  - {date: 2026-12-29, repo: embeddings-benchmark/mteb, pr: 6473, area: Evaluation, by: Samoed, what: "Emotion classification crashed on Chinese, because nearly all Chinese texts had been filtered out."}
+  - {date: 2026-12-29, repo: braindecode/braindecode, pr: 2074, area: Models, by: bruAristimunha, what: "Part of an EEG attention block gave the same value at every moment of a recording."}
+  - {date: 2026-12-29, repo: embeddings-benchmark/mteb, pr: 6471, area: Evaluation, by: Samoed, what: "A translation benchmark tested French to English twice and never English to French."}
+  - {date: 2026-12-29, repo: wenet-e2e/wenet, pr: 2950, area: Models, by: pengzhendong, what: "A recording gave different speech features when it was batched with longer ones."}
+  - {date: 2026-12-29, repo: uber/causalml, pr: 1265, area: Statistics, by: jeongyoonlee, what: "The confidence interval of a treatment effect missed the true value far too often."}
+  - {date: 2026-12-29, repo: the-dual-space/pymoo, pr: 861, area: Evaluation, by: blankjul, what: "An optimality check crashed on every problem without constraints."}
+  - {date: 2026-12-29, repo: the-dual-space/pymoo, pr: 860, area: Training, by: blankjul, what: "Three constraint wrappers crashed on many problems, such as those with two objectives."}
+  - {date: 2026-12-29, repo: the-dual-space/pymoo, pr: 859, area: Training, by: blankjul, what: "With one way of handling constraints, an optimization ignored its evaluation limit and never stopped."}
+  - {date: 2026-12-29, repo: modelscope/FunASR, pr: 4451, area: Models, by: LauraGPT, what: "The same recording could get different speaker labels each time it was processed."}
+  - {date: 2026-12-29, repo: braindecode/braindecode, pr: 2044, area: Data tools, by: bruAristimunha, what: "Invalid window sizes were accepted, and the error only came later when reading data."}
+  - {date: 2026-12-29, repo: csinva/imodels, pr: 357, area: Models, by: csinva, what: "A rule-based classifier failed to train when one class was rare."}
   - {date: 2026-12-29, repo: decoderesearch/circuit-tracer, pr: 144, area: Models, by: hannamw, what: "Changing a feature inside a model crashed in four cases, such as on the first layer or with nothing to change."}
   - {date: 2026-12-29, repo: decoderesearch/circuit-tracer, pr: 143, area: Models, by: hannamw, what: "With the default backend, Gemma 3 circuit tracing used the wrong position encoding in every local attention layer."}
   - {date: 2026-12-29, repo: EvolvingLMMs-Lab/lmms-eval, pr: 2100, area: Evaluation, by: Luodian, what: "Fifteen benchmarks could score a reply by an option it had ruled out, instead of the answer it ended on."}
@@ -92,7 +103,7 @@ merged:
   - {date: 2026-10-12, repo: ultralytics/ultralytics, pr: 26624, area: Deployment, by: glenn-jocher, what: "TensorRT 11 export let an auto-install replace CUDA PyTorch with a CPU-only build."}
 
 # A selection of the open pull requests. `open_total` is the count of all of them on GitHub.
-open_total: 79
+open_total: 73
 in_review:
   - {repo: EleutherAI/lm-evaluation-harness, prs: [4945, 4947, 4948, 4949, 4950, 4951, 4956, 4957], what: "Tasks that no longer load without the removed dataset scripts, and scoring that penalized correct answers."}
   - {repo: espnet/espnet, prs: [7235, 7236, 7238, 7244], what: "Speech training fixes: a speaker-training penalty that started late, crashes in deep clustering, and dropout left on during evaluation."}
