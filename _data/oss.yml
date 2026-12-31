@@ -1,5 +1,12 @@
 # Open-source contributions shown on /open-source/. Newest first. Add a merge by adding an entry to `merged`.
 merged:
+  - {date: 2026-12-31, repo: espnet/espnet, pr: 7238, area: Evaluation, by: sw005320, what: "Some speech models gave a different output each time, even in evaluation mode."}
+  - {date: 2026-12-31, repo: espnet/espnet, pr: 7244, area: Training, by: sw005320, what: "Training a speaker separation model with the deep clustering recipe crashed on the first step."}
+  - {date: 2026-12-31, repo: espnet/espnet, pr: 7236, area: Training, by: sw005320, what: "Speaker separation training crashed when three or more speakers were silent at the same moment."}
+  - {date: 2026-12-31, repo: PyThaiNLP/pythainlp, pr: 1628, area: Data tools, by: wannaphong, what: "Reading a Thai date could turn December into January without an error."}
+  - {date: 2026-12-31, repo: the-dual-space/pymoo, pr: 870, area: Training, by: blankjul, what: "An optimizer without crossover tested only its first solutions and kept wrong scores."}
+  - {date: 2026-12-31, repo: the-dual-space/pymoo, pr: 871, area: Training, by: blankjul, what: "An interactive optimizer crashed when no solution met the constraints yet."}
+  - {date: 2026-12-31, repo: the-dual-space/pymoo, pr: 872, area: Data tools, by: blankjul, what: "Removing duplicates with your own comparison function crashed."}
   - {date: 2026-12-30, repo: recommenders-team/recommenders, pr: 2516, area: Retrieval, by: miguelgfierro, what: "A recommender could give a user the predicted ratings of someone else."}
   - {date: 2026-12-30, repo: the-dual-space/pymoo, pr: 862, area: Training, by: blankjul, what: "An optimizer gave up at once when none of its first solutions met the constraints."}
   - {date: 2026-12-30, repo: the-dual-space/pymoo, pr: 865, area: Evaluation, by: blankjul, what: "A quality measure for optimization results crashed with any weights."}
@@ -110,7 +117,7 @@ merged:
   - {date: 2026-10-12, repo: ultralytics/ultralytics, pr: 26624, area: Deployment, by: glenn-jocher, what: "TensorRT 11 export let an auto-install replace CUDA PyTorch with a CPU-only build."}
 
 # A selection of the open pull requests. `open_total` is the count of all of them on GitHub.
-open_total: 72
+open_total: 67
 in_review:
   - {repo: EleutherAI/lm-evaluation-harness, prs: [4945, 4947, 4948, 4949, 4950, 4951, 4956, 4957], what: "Tasks that no longer load without the removed dataset scripts, and scoring that penalized correct answers."}
   - {repo: espnet/espnet, prs: [7235, 7236, 7238, 7244], what: "Speech training fixes: a speaker-training penalty that started late, crashes in deep clustering, and dropout left on during evaluation."}

@@ -2,6 +2,48 @@
 # One figure each: `bars` (rows of [label, before, after] with optional display texts), `flip` ([before, after]) or `nums` ([number, label]).
 # `max` is the full width of a bar; without it each row is scaled to its own larger value. `diff` is [added, deleted, files].
 
+"espnet/espnet#7238":
+  title: "Difference between two identical runs"
+  flip: ["7.4%", "0"]
+  cause: "Dropout was applied without checking whether the model was training."
+  fix: "Switch it off in evaluation mode."
+  diff: [88, 4, 9]
+"espnet/espnet#7244":
+  title: "Deep clustering, first training step"
+  flip: ["crash", "runs"]
+  cause: "The loss code expected separated signals, which this model does not predict in training."
+  fix: "Only ask for signals when the loss needs them."
+  diff: [309, 5, 7]
+"espnet/espnet#7236":
+  title: "Three silent speakers"
+  flip: ["crash", "runs"]
+  cause: "The numbers of tied speakers were added up, which gave a speaker that doesn't exist."
+  fix: "Give a tie to one of the speakers."
+  diff: [49, 4, 4]
+"PyThaiNLP/pythainlp#1628":
+  title: "5 12 2565, month read"
+  flip: ["January", "December"]
+  cause: "It took the first month found anywhere in the text, and 1 is part of 12."
+  fix: "Look up the month by its exact text."
+  diff: [91, 34, 4]
+"the-dual-space/pymoo#870":
+  title: "Solutions tested in 60 rounds"
+  flip: ["40", "2,400"]
+  cause: "The parents themselves were passed on and changed, but still counted as tested."
+  fix: "Create new solutions."
+  diff: [52, 8, 2]
+"the-dual-space/pymoo#871":
+  title: "Constrained test runs that crash"
+  flip: ["20 of 54", "0 of 54"]
+  cause: "It picked solutions to show to the user from an empty list."
+  fix: "Wait until there is a valid solution."
+  diff: [58, 0, 2]
+"the-dual-space/pymoo#872":
+  title: "Custom function for duplicates"
+  flip: ["crash", "runs"]
+  cause: "The function was applied a second time, to its own result."
+  fix: "Apply it once."
+  diff: [48, 4, 2]
 "recommenders-team/recommenders#2516":
   title: "Predictions for users in another order"
   flip: ["wrong user", "right user"]
